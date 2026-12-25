@@ -37,6 +37,16 @@ button{font:700 18px system-ui,sans-serif;border:0;border-radius:14px;padding:12
 #menu .tabs button{font-size:10px}
 #menu .cars{grid-template-columns:repeat(4,1fr)}
 #menu .cars button{font-size:11px;padding:7px 1px}
+
+/* UX improvements: persistent wallet, language gate and bottom start action */
+#menu{display:flex;flex-direction:column;gap:4px;padding-bottom:12px}
+#wallet{position:sticky;top:-10px;z-index:25;flex:none;background:#fff0c4;color:#24163a;border:2px solid #ffd23f;border-radius:12px;padding:9px 12px;font-size:19px;font-weight:900;box-shadow:0 2px 8px #24163a22}
+#menu .start{position:sticky;bottom:0;z-index:30;flex:none;min-height:68px;font-size:25px!important;font-weight:900;padding:16px!important;margin:10px 0 0!important;background:#1f9e89;color:#fff;border:3px solid #147d6d;box-shadow:0 5px 0 #126454,0 8px 18px #24163a33}
+#menu.language-screen{justify-content:center;gap:14px;max-height:82%;padding:24px 18px}
+#menu.language-screen h1{font-size:30px;margin-bottom:8px}
+#menu.language-screen p{font-size:16px;margin:0 0 8px}
+#menu.language-screen button{min-height:62px;font-size:22px;margin:0;border-radius:16px}
+#menu.language-screen .language-note{font-size:13px;color:#62546f}
 </style>
 </head>
 <body>
@@ -47,7 +57,7 @@ button{font:700 18px system-ui,sans-serif;border:0;border-radius:14px;padding:12
 <div id="menu"></div>
 <script>
 const $=id=>document.getElementById(id),cv=$('c');let x=cv.getContext('2d');
-let save={coins:0,best:0,engine:0,tank:0,speed:0,map:0,car:0,own:[0],col:0,rim:0,hat:0,music:1,day:null,own2:[0],maps:[0],hero:0,mute:0,song:0,vib:1,pants:0,shoes:0,style:0,t:[0,0,0,0,0,0,0],lang:0,sex:0,cloth:0,acc:0,extra:0};
+let save={coins:0,best:0,engine:0,tank:0,speed:0,map:0,car:0,own:[0],col:0,rim:0,hat:0,music:1,day:null,own2:[0],maps:[0],hero:0,mute:0,song:0,vib:1,pants:0,shoes:0,style:0,t:[0,0,0,0,0,0,0],lang:0,langChosen:false,sex:0,cloth:0,acc:0,extra:0};
 try{Object.assign(save,JSON.parse(localStorage.getItem('holmogon')))}catch(e){}
 const store=()=>{try{localStorage.setItem('holmogon',JSON.stringify(save))}catch(e){}};
 let W,H,S;
@@ -499,10 +509,10 @@ onkeyup=e=>{if(km[e.key])keys[km[e.key]]=0};
 onblur=()=>{keys.gas=keys.brake=0};
 
 const dt=1/120;
-const start=()=>{M=MAPS[save.map];C=CARS[save.car];R=C.R;if(!save.own2.includes(save.car)||!save.maps.includes(save.map))return;audio();reset();state='run';$('menu').hidden=true};
+const start=()=>{M=MAPS[save.map];C=CARS[save.car];R=C.R;if(!save.own2.includes(save.car)||!save.maps.includes(save.map))return;audio();reset();state='run';$('menu').hidden=true;$('top').style.display='flex';$('gas').style.display='block';$('brake').style.display='block'};
 $('pz').onclick=()=>{if(state=='run')state='pause';else if(state=='pause')state='run';keys.gas=keys.brake=0};
 $('rs').onclick=start;
-$('hm').onclick=()=>{state='over';keys.gas=keys.brake=0;menu('Холмогон','')};
+$('hm').onclick=()=>{if(state==='run'||state==='pause'||state==='crash'){save.coins+=got+score;got=0;score=0;store()}state='over';keys.gas=keys.brake=0;menu('Холмогон','')};
 function step(){
  const {a,b,c}=car,gas=fuel>0&&keys.gas,br=fuel>0&&keys.brake;
  for(const p of [a,b,c]){
@@ -590,12 +600,12 @@ function menu(title,sub){
  const title0=title;
  const grid=(names,sel,f)=>{const g=document.createElement('div');g.className=names.length>3?'row cars':'row';names.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.className=i==sel?'on':'up';b.onclick=()=>f(i);g.append(b)});m.append(g)};
  const m=$('menu');m.hidden=false;
- m.innerHTML=`<h1>${title}</h1><p>${sub}</p><p>Очки: ${save.coins}. Рекорд: ${save.best} м</p>`;
+ m.innerHTML=`<div id="wallet">⭐ <span>${save.coins}</span> ${tr('Очки')}</div><h1>${title}</h1><p>${sub}</p><p>Рекорд: ${save.best} м</p>`;
  const btn=(t,f,cls)=>{const b=document.createElement('button');b.textContent=t;b.className=cls||'';b.onclick=f;m.append(b)};
  const again=()=>{M=MAPS[save.map];C=CARS[save.car];R=C.R;reset();state='over';store();menu(title,sub)};
  const owned=()=>save.own2.includes(save.car)&&save.maps.includes(save.map);
  const buy=(list,i,cost)=>{if(save.coins>=cost){save.coins-=cost;list.push(i);again()}};
- grid(['Русский','Deutsch','English'],save.lang,i=>{save.lang=i;title=title0;again()});
+ grid(['Русский','Deutsch','English'],save.lang,i=>{save.lang=i;save.langChosen=true;store();title=title0;again()});
  btn(`Карта: ${M.n} ▸`,()=>{save.map=(save.map+1)%MAPS.length;again()},'up');
  grid(CARS.slice(page*12,page*12+12).map((c,i)=>(save.own2.includes(i+page*12)?'':'🔒')+c.n),save.car-page*12,i=>{save.car=i+page*12;again()});
  btn(`Ещё транспорт ${page+1}/${Math.ceil(CARS.length/12)} ▸`,()=>{page=(page+1)%Math.ceil(CARS.length/12);menu(title,sub)},'up');
@@ -626,7 +636,7 @@ function menu(title,sub){
 let tab=0,page=0;
 function layout(a,b){
  const m=$('menu'),all=[...(m.children||[])];if(!all.length)return;
- const rows=all.filter(e=>e.className=='row'),pages=[[],[],[],[],[]];
+ const rows=all.filter(e=>e.className=='row'),pages=[[],[],[],[],[]],startButtons=[];
  for(const e of all){
   const t=e.textContent;
   if(e.className.includes('cars')||/^(Карта|Ещё)/.test(t))pages[0].push(e);
@@ -634,14 +644,21 @@ function layout(a,b){
   else if(/^(Мотор|Скорость|Бак|Цвет|Диски|Тюнинг|Неон|След|Фары|Наклейка|Мигалка|Труба|Шины)/.test(t)&&e.tagName=='BUTTON')pages[2].push(e);
   else if(/^Задания/.test(t))pages[3].push(e);
   else if(/^(Музыка|Звук|Мелодия|Вибрация)/.test(t))pages[4].push(e);
-  else if(/^(Поехали|Купить)/.test(t))e.className='start';
+  else if(/^(Поехали|Купить)/.test(t)){e.className='start';startButtons.push(e);}
  }
  const bar=document.createElement('div');bar.className='row tabs';
  ['Машина','Персонаж','Тюнинг','Задания','Настройки'].forEach((n,i)=>{const q=document.createElement('button');q.textContent=n;q.className=i==tab?'on':'up';q.onclick=()=>{tab=i;menu(a,b)};bar.append(q)});
- const box=document.createElement('div');box.className=tab==1||tab==2?'g2':'';box.append(...pages[tab]);m.append(bar,box);
+ const box=document.createElement('div');box.className=tab==1||tab==2?'g2':'';box.append(...pages[tab]);m.append(bar,box,...startButtons);
  const ps=[...m.children].filter(e=>e.tagName=='H1'||e.tagName=='P');ps.slice(0,-1).forEach(e=>e.remove());
- pv=document.createElement('canvas');pv.width=300;pv.height=150;pv.style.cssText='width:180px;height:90px;margin:0 auto;border-radius:10px';m.prepend(pv);
+ pv=document.createElement('canvas');pv.width=300;pv.height=150;pv.style.cssText='width:180px;height:90px;margin:0 auto;border-radius:10px';m.insertBefore(pv,m.children[1]||null);
  pages.forEach((g,i)=>{if(i!=tab)g.forEach(e=>e.remove())});
+}
+function languageScreen(){
+ const m=$('menu');m.hidden=false;m.className='language-screen';m.innerHTML='<h1>Холмогон</h1><p>Выберите язык / Sprache wählen / Choose your language</p>';
+ const choices=[['🇷🇺 Русский',0],['🇩🇪 Deutsch',1],['🇬🇧 English',2]];
+ choices.forEach(([label,lang])=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>{save.lang=lang;save.langChosen=true;store();m.className='';$('top').style.display='flex';$('gas').style.display='block';$('brake').style.display='block';menu('Холмогон','Газ и тормоз в воздухе наклоняют машину. Не ударься головой!')};m.append(b)});
+ const note=document.createElement('p');note.className='language-note';note.textContent='Язык можно изменить позже в настройках.';m.append(note);
+ $('top').style.display='none';$('gas').style.display='none';$('brake').style.display='none';
 }
 const baseMenu=menu;menu=(a,b)=>{const top=$('menu').scrollTop;baseMenu(a,b);layout(a,b);$('menu').scrollTop=top;
  const w=document.createTreeWalker($('menu'),4);let n;while(n=w.nextNode())n.nodeValue=tr(n.nodeValue);
@@ -754,7 +771,7 @@ function draw(){
  const top=34;
  const vg=x.createRadialGradient(W/2,H/2,Math.min(W,H)*.4,W/2,H/2,Math.max(W,H)*.75);vg.addColorStop(0,'#00000000');vg.addColorStop(1,'#00000070');x.fillStyle=vg;x.fillRect(0,0,W,H);
  x.fillStyle='#00000066';x.beginPath();x.roundRect(8,10,Math.min(W-16,340),44,10);x.fill();x.fillStyle='#fff';
- x.fillText(`${Math.floor(dist)} м    очки: ${got+score}    / ${LEN()} м`,16,top);
+ x.fillText(`${Math.floor(dist)} м    ⭐ ${save.coins+got+score}    / ${LEN()} м`,16,top);
  if(performance.now()<noteT){x.textAlign='center';x.fillText(note,W/2,H*.22);x.textAlign='left'}
  x.fillStyle='#24163a';x.fillRect(16,top+10,150,14);
  x.fillStyle=fuel>25?'#1f9e89':'#e8486b';x.fillRect(18,top+12,146*Math.max(0,fuel)/100,10);
@@ -770,7 +787,7 @@ function loop(t){
  if(state=='pause'){x.fillStyle='#fff';x.font='bold 40px system-ui';x.textAlign='center';x.fillText('Пауза',W/2,H/2);x.textAlign='left'}
  hum();requestAnimationFrame(loop);
 }
-reset();menu('Холмогон','Газ и тормоз в воздухе наклоняют машину. Не ударься головой!');requestAnimationFrame(loop);
+reset();if(!save.langChosen){languageScreen()}else{menu('Холмогон','Газ и тормоз в воздухе наклоняют машину. Не ударься головой!')}requestAnimationFrame(loop);
 </script>
 </body>
 </html>
