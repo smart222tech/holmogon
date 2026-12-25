@@ -40,8 +40,3 @@ jobs:
             android-wrapper/app/build/outputs/apk/debug/app-debug.apk \
             --title "Holmogon WebView APK ${GITHUB_RUN_NUMBER}" \
             --notes "Automated debug APK build from commit ${GITHUB_SHA}."
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Holmogon-WebView-debug
-          path: android-wrapper/app/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
