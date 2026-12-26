@@ -1,4 +1,5 @@
-name: Build Holmogon WebView APK
+name: Build Holmogon Android APK and Play Bundle
+
 on:
   workflow_dispatch:
   push:
@@ -6,37 +7,95 @@ on:
       - 'holmogon.html'
       - 'android-wrapper/**'
       - '.github/workflows/main.yml'
+
 permissions:
   contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
+
       - uses: android-actions/setup-android@v3
         with:
           packages: platform-tools
+
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.9'
-      - name: Install Android SDK
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          gradle-version: '8.13'
+
+      - name: Install Android SDK 36
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+
       - name: Package current game
         run: |
           mkdir -p android-wrapper/app/src/main/assets
           cp holmogon.html android-wrapper/app/src/main/assets/holmogon.html
+
+      - name: Configure Play upload signing
+        env:
+          UPLOAD_KEYSTORE_BASE64: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_BASE64 }}
+          UPLOAD_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_PASSWORD }}
+          UPLOAD_KEY_ALIAS: ${{ secrets.ANDROID_UPLOAD_KEY_ALIAS }}
+          UPLOAD_KEY_PASSWORD: ${{ secrets.ANDROID_UPLOAD_KEY_PASSWORD }}
+        run: |
+          provided=0
+          for value in "$UPLOAD_KEYSTORE_BASE64" "$UPLOAD_KEYSTORE_PASSWORD" "$UPLOAD_KEY_ALIAS" "$UPLOAD_KEY_PASSWORD"; do
+            if [ -n "$value" ]; then provided=$((provided + 1)); fi
+          done
+
+          if [ "$provided" -eq 4 ]; then
+            echo "$UPLOAD_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/holmogon-upload.jks"
+            echo "ANDROID_UPLOAD_KEYSTORE=$RUNNER_TEMP/holmogon-upload.jks" >> "$GITHUB_ENV"
+            echo "ANDROID_UPLOAD_KEYSTORE_PASSWORD=$UPLOAD_KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+            echo "ANDROID_UPLOAD_KEY_ALIAS=$UPLOAD_KEY_ALIAS" >> "$GITHUB_ENV"
+            echo "ANDROID_UPLOAD_KEY_PASSWORD=$UPLOAD_KEY_PASSWORD" >> "$GITHUB_ENV"
+            echo "PLAY_BUNDLE_SIGNING=enabled" >> "$GITHUB_ENV"
+            echo "Upload signing configured."
+          elif [ "$provided" -eq 0 ]; then
+            echo "PLAY_BUNDLE_SIGNING=disabled" >> "$GITHUB_ENV"
+            echo "No upload-key secrets configured; AAB will be built unsigned for validation only."
+          else
+            echo "::error::Upload signing secrets are incomplete. Configure all four ANDROID_UPLOAD_* secrets."
+            exit 1
+          fi
+
       - name: Build debug APK
         working-directory: android-wrapper
         run: gradle :app:assembleDebug --stacktrace
-      - name: Publish APK as GitHub Release asset
+
+      - name: Build Play release bundle
+        working-directory: android-wrapper
+        run: gradle :app:bundleRelease --stacktrace
+
+      - name: Verify generated outputs
+        run: |
+          test -s android-wrapper/app/build/outputs/apk/debug/app-debug.apk
+          test -s android-wrapper/app/build/outputs/bundle/release/app-release.aab
+          echo "APK and AAB files exist and are non-empty."
+          if [ "$PLAY_BUNDLE_SIGNING" = "enabled" ]; then
+            echo "AAB signing mode: upload key configured"
+          else
+            echo "AAB signing mode: unsigned (not uploadable to Google Play yet)"
+          fi
+
+      - name: Publish APK and AAB as GitHub Release assets
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          if [ "$PLAY_BUNDLE_SIGNING" = "enabled" ]; then
+            signing_note="AAB signed with the configured Google Play upload key."
+          else
+            signing_note="AAB is unsigned because upload-key GitHub Secrets are not configured. Configure the four ANDROID_UPLOAD_* secrets and rerun to create a Play-uploadable bundle."
+          fi
           gh release create "webview-${GITHUB_RUN_NUMBER}" \
             android-wrapper/app/build/outputs/apk/debug/app-debug.apk \
-            --title "Holmogon WebView APK ${GITHUB_RUN_NUMBER}" \
-            --notes "Automated debug APK build from commit ${GITHUB_SHA}."
+            android-wrapper/app/build/outputs/bundle/release/app-release.aab \
+            --title "Holmogon Android Build ${GITHUB_RUN_NUMBER}" \
+            --notes "Version 1.0.3 (versionCode 4), target Android API 36. $signing_note Source commit: ${GITHUB_SHA}."
