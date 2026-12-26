@@ -1,12 +1,43 @@
 plugins { id 'com.android.application' }
+
+def uploadKeystorePath = System.getenv('ANDROID_UPLOAD_KEYSTORE')
+def hasUploadSigning = uploadKeystorePath &&
+        System.getenv('ANDROID_UPLOAD_KEYSTORE_PASSWORD') &&
+        System.getenv('ANDROID_UPLOAD_KEY_ALIAS') &&
+        System.getenv('ANDROID_UPLOAD_KEY_PASSWORD')
+
 android {
     namespace 'com.pvul.holmogon.webview'
-    compileSdk 35
+    compileSdk 36
+
     defaultConfig {
         applicationId 'com.pvul.holmogon.webview'
         minSdk 23
-        targetSdk 28
-        versionCode 3
-        versionName '1.0.2'
+        targetSdk 36
+        versionCode 4
+        versionName '1.0.3'
+    }
+
+    signingConfigs {
+        release {
+            if (hasUploadSigning) {
+                storeFile file(uploadKeystorePath)
+                storePassword System.getenv('ANDROID_UPLOAD_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('ANDROID_UPLOAD_KEY_ALIAS')
+                keyPassword System.getenv('ANDROID_UPLOAD_KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            // Debug builds remain independently installable for device testing.
+        }
+        release {
+            minifyEnabled false
+            if (hasUploadSigning) {
+                signingConfig signingConfigs.release
+            }
+        }
     }
 }
