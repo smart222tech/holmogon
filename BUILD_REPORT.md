@@ -19,12 +19,12 @@
 
 ### 2. New features
 
-- CI can now produce both an installable debug APK and a Release AAB.
+- CI produces both an installable debug APK and a Release AAB.
 - Once upload-key secrets are configured, CI signs the AAB with the Google Play upload key.
 
 ### 3. Bug fixes
 
-- Replaced the previous targetSdk 28 configuration, which was too old for current Google Play submission requirements.
+- Replaced targetSdk 28 with API 36, bringing the app configuration in line with the Google Play new-app submission target effective 31 August 2026.
 
 ### 4. Visual and gameplay improvements
 
@@ -45,10 +45,12 @@
 - **Version:** 1.0.3
 - **versionCode:** 4
 - **Target SDK:** 36
-- **APK:** Debug build is retained for device testing.
-- **AAB:** Release bundle task configured.
-- **Signing:** Conditional. Without all four GitHub Actions secrets, the AAB is unsigned and cannot be uploaded to Play Console.
-- **Tests performed:** Source and build configuration reviewed; GitHub Actions CI result pending.
+- **GitHub Actions:** Successful — run 25.
+- **APK:** Debug APK generated and published.
+- **AAB:** Release AAB generated and published.
+- **Signing:** Not configured. The published AAB is unsigned and cannot be uploaded to Google Play yet.
+- **Release:** `webview-25`.
+- **Tests performed:** CI completed debug APK build, release bundle build, and non-empty output checks.
 - **Play Console:** Not connected; upload and store listing are manual.
 - **Known limitation:** User must create/back up the upload keystore and configure repository secrets before generating a signed upload AAB.
 
