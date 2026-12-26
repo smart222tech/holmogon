@@ -47,6 +47,8 @@ button{font:700 18px system-ui,sans-serif;border:0;border-radius:14px;padding:12
 #menu.language-screen p{font-size:16px;margin:0 0 8px}
 #menu.language-screen button{min-height:62px;font-size:22px;margin:0;border-radius:16px}
 #menu.language-screen .language-note{font-size:13px;color:#62546f}
+/* Ensure the HTML hidden attribute wins over the menu's flex layout. */
+#menu[hidden]{display:none!important}
 </style>
 </head>
 <body>
