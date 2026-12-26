@@ -2,15 +2,26 @@
 
 **Project:** Holmogon WebView  
 **Publisher:** PVUL  
-**Current version:** 1.0.2  
-**Current development build:** Build 002  
-**Status:** Launcher icon assets and manifest integration committed; Android CI verification pending.
+**Current version:** 1.0.3  
+**Current development build:** Build 003  
+**Status:** Google Play AAB pipeline configured; upload signing secrets and Play Console setup remain outstanding.
 
 ## Architecture
 
 - `holmogon.html` contains the game, UI, rendering loop, audio, and local-storage save data.
 - `android-wrapper/` contains the native Android WebView shell.
-- `.github/workflows/main.yml` copies the HTML game into Android assets, builds a debug APK, and publishes it to GitHub Releases.
+- `.github/workflows/main.yml` copies the HTML game into Android assets, builds a debug APK and release AAB, and publishes both to GitHub Releases.
+
+## Android configuration
+
+- Application ID: `com.pvul.holmogon.webview` (keep stable after Play Console creation).
+- minSdk: 23 (Android 6.0).
+- compileSdk / targetSdk: 36 (Android 16).
+- versionCode: 4.
+- versionName: 1.0.3.
+- Android Gradle Plugin: 8.13.2.
+- Gradle: 8.13.
+- Play distribution format: AAB.
 
 ## Current functionality
 
@@ -20,26 +31,26 @@
 - Canvas-based 2D gameplay with touch controls, vehicles, maps, fuel, coins, audio, and progression.
 - Custom Holmogon Android launcher icon with adaptive and legacy vector resources.
 
-## Build 001 changes
+## Build 003 changes
 
-- Fixed menu visibility after starting gameplay with explicit `#menu[hidden] { display: none !important }`.
-- Android app version advanced to 1.0.1 / versionCode 2.
-
-## Build 002 changes
-
-- Added launcher foreground and background vector drawables.
-- Added adaptive icon definitions for regular and round launchers.
-- Added legacy vector mipmap resources.
-- Set `android:icon` and `android:roundIcon` in AndroidManifest.xml.
-- Android app version advanced to 1.0.2 / versionCode 3.
+- Added `bundleRelease` to produce the Google Play Android App Bundle.
+- Added conditional release signing using GitHub Actions secrets.
+- Kept debug APK output for direct device testing.
+- Upgraded Android Gradle Plugin and Gradle for API 36 compatibility.
+- Raised compileSdk and targetSdk from 35/28 to 36/36.
+- Increased versionCode to 4 and versionName to 1.0.3.
+- Added `PLAY_STORE_RELEASE.md` and `.gitignore` protections for keystores/build output.
 
 ## Verification state
 
-- Launcher resource references and manifest configuration have been committed.
-- Android CI build and release publication are pending.
-- Launcher appearance on a physical Android device has not yet been verified.
+- Source configuration and workflow changes are committed.
+- GitHub Actions must verify the API 36 build and AAB task.
+- If the four upload-key secrets are absent, the generated AAB is unsigned and for CI validation only.
+- A signed Play-uploadable AAB still requires the user's upload keystore and GitHub Secrets.
+- Google Play Console listing, declarations, and real-device QA are not yet completed.
 
 ## Known limitations
 
 - The game stores progress in WebView local storage; clearing app data removes that local progress.
-- The current Android workflow produces a debug APK, not a Play Store release build.
+- Android 16 edge-to-edge behavior needs device verification.
+- CI does not publish directly to Google Play Console.
