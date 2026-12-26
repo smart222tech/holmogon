@@ -11,7 +11,7 @@
 4. **Medium — Gameplay balance**
    - Review fuel consumption, vehicle handling, and early-game progression.
 5. **Low — Presentation polish**
-   - Add restrained transitions and clearer feedback for rewards and unlocks.
+   - Review launcher icon appearance across different Android launchers and icon masks; add restrained transitions and clearer feedback for rewards and unlocks.
 
 ## Longer-term ideas
 
