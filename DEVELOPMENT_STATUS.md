@@ -4,7 +4,7 @@
 **Publisher:** PVUL  
 **Current version:** 1.0.3  
 **Current development build:** Build 003  
-**Status:** Google Play AAB pipeline configured; upload signing secrets and Play Console setup remain outstanding.
+**Status:** Android 16 APK/AAB CI build passed; Google Play upload signing still requires the user's upload key.
 
 ## Architecture
 
@@ -43,10 +43,10 @@
 
 ## Verification state
 
-- Source configuration and workflow changes are committed.
-- GitHub Actions must verify the API 36 build and AAB task.
-- If the four upload-key secrets are absent, the generated AAB is unsigned and for CI validation only.
-- A signed Play-uploadable AAB still requires the user's upload keystore and GitHub Secrets.
+- GitHub Actions run 25 completed the debug APK build, Release AAB build, output checks, and GitHub Release publication successfully.
+- Release `webview-25` contains `app-debug.apk` and `app-release.aab`.
+- Upload signing secrets were not configured; therefore the published AAB is unsigned and is not yet uploadable to Google Play.
+- A signed Play-uploadable AAB requires the user's upload keystore and four GitHub Actions repository secrets.
 - Google Play Console listing, declarations, and real-device QA are not yet completed.
 
 ## Known limitations
