@@ -2,6 +2,17 @@
 
 All notable project changes are documented here.
 
+## [1.0.2] - Build 002 - 2026-12-26
+
+### Added
+- Added a custom Holmogon launcher icon featuring a hill-road, mountain landscape, and vehicle motif.
+- Added Android adaptive launcher icon resources for Android 8.0+.
+- Added vector launcher icon fallbacks for older Android versions.
+- Configured both standard and round launcher icon references in the Android manifest.
+
+### Changed
+- Incremented Android `versionCode` to 3 and `versionName` to 1.0.2.
+
 ## [1.0.1] - Build 001 - 2026-12-26
 
 ### Fixed
