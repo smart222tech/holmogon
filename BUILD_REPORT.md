@@ -1,69 +1,74 @@
 # Build Report
 
-## BUILD REPORT — Build 002
+## BUILD REPORT — Build 003
 
 **Date:** 2026-12-26  
 **Project:** Holmogon WebView  
-**Version:** 1.0.2  
+**Version:** 1.0.3  
 **Publisher:** PVUL
 
 ### 1. Completed changes
 
-- Created a custom Holmogon launcher icon using native Android vector resources.
-- Added adaptive icon resources for modern Android launchers.
-- Added legacy vector mipmap icons for older Android versions.
-- Connected launcher icon and round icon in AndroidManifest.xml.
-- Increased Android versionCode from 2 to 3 and versionName from 1.0.1 to 1.0.2.
-- Updated project documentation.
+- Added a Release Android App Bundle task for Google Play.
+- Added optional secure upload-key signing from GitHub Actions secrets.
+- Kept the debug APK build for direct installation and testing.
+- Upgraded Android Gradle Plugin to 8.13.2 and Gradle to 8.13.
+- Updated compileSdk and targetSdk to Android 16 (API 36).
+- Incremented versionCode to 4 and versionName to 1.0.3.
+- Added Play Store release instructions and Git ignore protections for signing material.
 
 ### 2. New features
 
-- The installed Holmogon app now has its own launcher identity instead of relying on the generic/default Android icon.
+- CI can now produce both an installable debug APK and a Release AAB.
+- Once upload-key secrets are configured, CI signs the AAB with the Google Play upload key.
 
 ### 3. Bug fixes
 
-- Fixed missing launcher icon configuration in the Android application manifest.
+- Replaced the previous targetSdk 28 configuration, which was too old for current Google Play submission requirements.
 
 ### 4. Visual and gameplay improvements
 
-- Added a distinctive mountain-road and vehicle motif with a dark navy base and warm yellow/orange accents.
-- Supplied foreground/background layers for adaptive launcher icon rendering.
-- Gameplay, physics, and in-game screens were intentionally left unchanged.
+- No gameplay or UI behavior was intentionally changed.
+- Existing launcher branding and game assets are preserved.
+- Android 16 edge-to-edge layout still requires device QA.
 
 ### 5. Technical improvements
 
-- Uses Android adaptive icon XML resources on Android 8.0+.
-- Uses vector mipmap fallback resources for legacy launcher compatibility.
-- Both `android:icon` and `android:roundIcon` are configured.
+- Android Gradle Plugin 8.13.2 supports API 36; Gradle 8.13 meets its minimum Gradle requirement.
+- CI installs Android SDK 36 and build tools 36.0.0.
+- Signing secrets are injected at build time and the keystore is stored only in the ephemeral GitHub runner.
+- Keystore extensions and generated build output are ignored by Git.
 
 ### 6. Build status
 
-- **Build:** 002
-- **Version:** 1.0.2
-- **versionCode:** 3
-- **Source:** Launcher assets, manifest, and version metadata committed.
-- **Android build:** Pending GitHub Actions verification.
-- **Tests performed:** Inspected Android manifest, Gradle configuration, and resource tree. No physical-device launcher test has yet been performed.
-- **APK / release:** To be recorded after CI completes.
-- **Known limitation:** Final icon masking/cropping can vary by Android launcher and needs device verification.
+- **Build:** 003
+- **Version:** 1.0.3
+- **versionCode:** 4
+- **Target SDK:** 36
+- **APK:** Debug build is retained for device testing.
+- **AAB:** Release bundle task configured.
+- **Signing:** Conditional. Without all four GitHub Actions secrets, the AAB is unsigned and cannot be uploaded to Play Console.
+- **Tests performed:** Source and build configuration reviewed; GitHub Actions CI result pending.
+- **Play Console:** Not connected; upload and store listing are manual.
+- **Known limitation:** User must create/back up the upload keystore and configure repository secrets before generating a signed upload AAB.
 
 ### 7. What to improve next
 
-1. **Android gameplay regression and save reliability** — Test start/pause/resume/restart/menu and persistence of coins/settings across restarts. **Priority: High.** Protects core play and saved progress.
-2. **Launcher icon device review** — Check icon masking, round icon, and scaling on the target Samsung launcher. **Priority: Medium.** Ensures consistent branding.
-3. **HUD and touch-layout review** — Check different aspect ratios and safe areas. **Priority: Medium.** Improves usability across devices.
+1. **Signed AAB validation** — Configure upload key, rerun CI, and inspect bundle signing. **Priority: Critical.** Required for Play upload.
+2. **Android 16 runtime QA** — Verify edge-to-edge, status/navigation bars, WebView viewport, and touch controls. **Priority: High.** Target API changes can affect screen layout.
+3. **Play Console preparation** — Complete app listing, screenshots, privacy policy, Data safety, content rating, and internal testing. **Priority: High.** Required before public launch.
 
 ### 8. Long-term roadmap
 
-- Achievement and statistics system.
-- More vehicle/map content with balanced progression.
-- Optional save export or cloud backup.
-- Automated smoke tests for WebView startup and gameplay transitions.
+- Internal testing track and pre-launch report.
+- Save-data reliability and recovery/export.
+- Achievements and statistics.
+- Additional vehicles, environments, and progression polish.
 
 ### 9. Recommended next build
 
-**Build 003 — Android gameplay regression and save reliability**
-- Verify start, pause, resume, restart, and return-to-menu transitions.
-- Verify persistence of coins, language, selected vehicle/map, and upgrades across app restarts and updates.
-- Add lightweight automated checks for critical startup and menu state behavior.
-- Keep gameplay content and physics unchanged during this stability-focused build.
+**Build 004 — Signed Play bundle and Android 16 compatibility QA**
+- Configure upload-key GitHub secrets without committing credentials.
+- Generate and verify a signed AAB.
+- Test on Android 16 and existing supported Android devices.
+- Address edge-to-edge or WebView compatibility issues found in testing.
