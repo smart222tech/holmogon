@@ -2,9 +2,9 @@
 
 **Project:** Holmogon WebView  
 **Publisher:** PVUL  
-**Current version:** 1.0.1  
-**Current development build:** Build 001  
-**Status:** Fix committed; Android CI verification pending.
+**Current version:** 1.0.2  
+**Current development build:** Build 002  
+**Status:** Launcher icon assets and manifest integration committed; Android CI verification pending.
 
 ## Architecture
 
@@ -18,19 +18,26 @@
 - Main menu with vehicle, character, tuning, tasks, and settings tabs.
 - Persistent coin wallet and saved game state.
 - Canvas-based 2D gameplay with touch controls, vehicles, maps, fuel, coins, audio, and progression.
+- Custom Holmogon Android launcher icon with adaptive and legacy vector resources.
 
 ## Build 001 changes
 
-- Root cause fixed: CSS `#menu { display: flex }` overrode the browser's default hidden-element styling.
-- Added explicit `#menu[hidden] { display: none !important }`.
+- Fixed menu visibility after starting gameplay with explicit `#menu[hidden] { display: none !important }`.
 - Android app version advanced to 1.0.1 / versionCode 2.
+
+## Build 002 changes
+
+- Added launcher foreground and background vector drawables.
+- Added adaptive icon definitions for regular and round launchers.
+- Added legacy vector mipmap resources.
+- Set `android:icon` and `android:roundIcon` in AndroidManifest.xml.
+- Android app version advanced to 1.0.2 / versionCode 3.
 
 ## Verification state
 
-- Source inspection confirmed the start handler sets `menu.hidden = true` and transitions the game state to `run`.
-- CSS fix is committed.
-- Android build and release publication are pending GitHub Actions verification.
-- A real-device interaction test has not yet been performed.
+- Launcher resource references and manifest configuration have been committed.
+- Android CI build and release publication are pending.
+- Launcher appearance on a physical Android device has not yet been verified.
 
 ## Known limitations
 
