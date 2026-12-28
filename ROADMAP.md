@@ -2,6 +2,10 @@
 
 ## Current priorities
 
+0. **Completed in Build 004 — Character sprite integration**
+   - Added the CC0 human sprite pack and an animated Pixel hero preset.
+   - Verify the sprite's scale, alignment, and animation timing on real Android devices.
+
 1. **High — Google Play release readiness**
    - Configure and securely back up the upload key.
    - Produce and validate a signed AAB.

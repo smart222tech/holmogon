@@ -2,23 +2,24 @@
 
 **Project:** Holmogon WebView  
 **Publisher:** PVUL  
-**Current version:** 1.0.3  
-**Current development build:** Build 003  
-**Status:** Android 16 APK/AAB CI build passed; Google Play upload signing still requires the user's upload key.
+**Current version:** 1.0.4  
+**Current development build:** Build 004  
+**Status:** CC0 Pixel character sprite integrated; Android 16 APK/AAB CI verification pending.
 
 ## Architecture
 
 - `holmogon.html` contains the game, UI, rendering loop, audio, and local-storage save data.
+- `characters/32-pixel-human-sprites/` stores the imported CC0 character pack; the 8-frame side-walking strip is loaded locally by the Canvas renderer.
 - `android-wrapper/` contains the native Android WebView shell.
-- `.github/workflows/main.yml` copies the HTML game into Android assets, builds a debug APK and release AAB, and publishes both to GitHub Releases.
+- `.github/workflows/main.yml` copies the HTML game and local character assets into Android assets, builds a debug APK and release AAB, and publishes both to GitHub Releases.
 
 ## Android configuration
 
 - Application ID: `com.pvul.holmogon.webview` (keep stable after Play Console creation).
 - minSdk: 23 (Android 6.0).
 - compileSdk / targetSdk: 36 (Android 16).
-- versionCode: 4.
-- versionName: 1.0.3.
+- versionCode: 5.
+- versionName: 1.0.4.
 - Android Gradle Plugin: 8.13.2.
 - Gradle: 8.13.
 - Play distribution format: AAB.
@@ -29,7 +30,15 @@
 - Main menu with vehicle, character, tuning, tasks, and settings tabs.
 - Persistent coin wallet and saved game state.
 - Canvas-based 2D gameplay with touch controls, vehicles, maps, fuel, coins, audio, and progression.
+- Character presets: custom vector hero, Pavlik, Violetta, and the new animated Pixel sprite hero.
 - Custom Holmogon Android launcher icon with adaptive and legacy vector resources.
+
+## Build 004 changes
+
+- Imported the CC0 32-pixel Human Sprites pack by cyanowl into the shared PVUL asset library and the game repository.
+- Added the 8-frame Pixel hero preset while retaining the existing vector-drawn character presets.
+- Added local image loading and Android asset packaging; no runtime network request is needed.
+- Incremented versionCode to 5 and versionName to 1.0.4.
 
 ## Build 003 changes
 

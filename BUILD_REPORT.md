@@ -1,5 +1,71 @@
 # Build Report
 
+## BUILD REPORT — Build 004
+
+**Date:** 2026-12-28  
+**Project:** Holmogon WebView  
+**Version:** 1.0.4  
+**Publisher:** PVUL
+
+### 1. Completed changes
+
+- Imported the cyanowl 32-pixel Human Sprites pack from the CC0 OpenGameArt collection indexed on Hugging Face.
+- Added all seven source files to the shared asset library and Holmogon repository.
+- Added a new animated Pixel hero preset using the 8-frame side-walking strip.
+- Updated Android packaging to include the local character assets.
+- Incremented versionCode to 5 and versionName to 1.0.4.
+
+### 2. New features
+
+- The character selector now includes a fourth preset: Pixel.
+- The sprite animates through eight frames while the character is rendered by the Canvas game.
+- Sprite loading is local and does not require network access during gameplay.
+
+### 3. Bug fixes
+
+- Existing vector character drawing remains the fallback if the sprite cannot be loaded.
+- Existing custom, Pavlik, and Violetta presets remain available.
+
+### 4. Visual and gameplay improvements
+
+- Added a pixel-art character style as an optional alternative to the existing vector character.
+- No vehicle physics, scoring, wallet, or progression logic was intentionally changed.
+
+### 5. Technical improvements
+
+- Character assets are stored under `characters/32-pixel-human-sprites/`.
+- The Android build workflow copies the complete character asset directory into the app's local WebView assets.
+- Source and CC0 provenance are documented in the shared asset repository and `LICENSES/32-Pixel-Human-Sprites-CC0.md`.
+
+### 6. Build status
+
+- **Build:** 004
+- **Version:** 1.0.4
+- **versionCode:** 5
+- **Target SDK:** 36
+- **CI:** Pending execution after commit.
+- **APK/AAB:** Not yet verified for this build.
+- **Runtime:** Real-device alignment and animation checks still required.
+
+### 7. What to improve next
+
+1. **Android runtime character QA** — Verify sprite scale, rider alignment, and animation cadence on phone and narrow screens. **Priority: High.** Ensures the driver sits correctly on all vehicle types.
+2. **Character sheet integration** — Evaluate the remaining hair/clothing sheets for selectable visual variants. **Priority: Medium.** Expands customization while preserving the current UI.
+3. **Pixel hero crash animation** — Add a dedicated falling pose/animation if a suitable licensed frame set is available. **Priority: Low.** Improves consistency during crashes.
+
+### 8. Long-term roadmap
+
+- Expand the character library with more CC0 sprites and selectable outfits.
+- Add more animated driver states (idle, airborne, crash).
+- Continue Android 16 compatibility and Play release QA.
+
+### 9. Recommended next build
+
+**Build 005 — Character sprite QA and alignment polish**
+- Check the Pixel hero on jeep, buggy, monster, bike, and special vehicles.
+- Tune sprite anchor/scale and frame timing where needed.
+- Verify that all original hero presets and save data remain unchanged.
+
 ## BUILD REPORT — Build 003
 
 **Date:** 2026-12-26  

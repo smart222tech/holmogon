@@ -2,6 +2,21 @@
 
 All notable project changes are documented here.
 
+## [1.0.4] - Build 004 - 2026-12-28
+
+### Added
+- Imported the CC0 32-pixel Human Sprites pack by cyanowl into the shared PVUL asset library and the Holmogon repository.
+- Added a new Pixel hero preset using the 8-frame side-walking sprite strip.
+- Added local sprite packaging to Android assets so the character works offline in the WebView build.
+- Preserved the existing custom, Pavlik, and Violetta character presets and existing clothing/accessory options.
+
+### Changed
+- Incremented Android `versionCode` to 5 and `versionName` to 1.0.4.
+- Updated the Android build workflow to package the character asset directory with the HTML game.
+
+### License
+- Character pack is declared CC0 1.0; provenance and source links are recorded in `LICENSES/32-Pixel-Human-Sprites-CC0.md`.
+
 ## [1.0.3] - Build 003 - 2026-12-26
 
 ### Added

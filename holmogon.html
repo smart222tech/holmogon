@@ -59,6 +59,8 @@ button{font:700 18px system-ui,sans-serif;border:0;border-radius:14px;padding:12
 <div id="menu"></div>
 <script>
 const $=id=>document.getElementById(id),cv=$('c');let x=cv.getContext('2d');
+const pixelHeroSprite=new Image();
+pixelHeroSprite.src='characters/32-pixel-human-sprites/Human_Sprites_Smooth_SideWalking_strip8_0.png';
 let save={coins:0,best:0,engine:0,tank:0,speed:0,map:0,car:0,own:[0],col:0,rim:0,hat:0,music:1,day:null,own2:[0],maps:[0],hero:0,mute:0,song:0,vib:1,pants:0,shoes:0,style:0,t:[0,0,0,0,0,0,0],lang:0,langChosen:false,sex:0,cloth:0,acc:0,extra:0};
 try{Object.assign(save,JSON.parse(localStorage.getItem('holmogon')))}catch(e){}
 const store=()=>{try{localStorage.setItem('holmogon',JSON.stringify(save))}catch(e){}};
@@ -361,7 +363,15 @@ const CLOTH=['#e8486b','#4aa8ff','#7be06a','#a06bff','#ff9f1c','#222831','#f4f4f
 STYLE=['простая','полоски','звезда','костюм'],CLR=['нет','#5ff5e0','#ff5fa2','#ffd23f','#7be06a'],CN=['нет','бирюза','розовый','золото','зелёный'],TUNING=['Неон','След','Фары','Наклейка','Мигалка','Труба','Шины'],ACC=['нет','очки-маска','шлем','корона','шарф'],EXTRA=['нет','спойлер','флажок'];
 function driver(X,Y){
  if(doll&&!drawDoll)return;
- const t=performance.now(),move=state=='run'?1:.3,bob=Math.sin(t/110)*2.2*move,hair=HAT[save.hat][1],col=CLOTH[save.cloth],wild=airT>.3||doll;
+ const t=performance.now();
+ if(save.hero===3&&pixelHeroSprite.complete&&pixelHeroSprite.naturalWidth>=256){
+  const frame=Math.floor(t/105)%8,smoothing=x.imageSmoothingEnabled;
+  x.imageSmoothingEnabled=false;
+  x.drawImage(pixelHeroSprite,frame*32,0,32,32,-16,-10,32,40);
+  x.imageSmoothingEnabled=smoothing;
+  return;
+ }
+ const move=state=='run'?1:.3,bob=Math.sin(t/110)*2.2*move,hair=HAT[save.hat][1],col=CLOTH[save.cloth],wild=airT>.3||doll;
  x.save();x.translate(X,Y+bob);x.lineCap='round';x.lineJoin='round';
  const line=(c,w,pts)=>{x.strokeStyle=c;x.lineWidth=w;x.beginPath();for(const [u,v] of pts)x.lineTo(u,v);x.stroke()};
  const hand=o=>wild?[18+Math.sin(t/60+o)*6,-8+Math.cos(t/75+o)*9]:[18+Math.sin(t/130+o)*2,17+Math.sin(t/90+o)*3*move];
@@ -618,7 +628,7 @@ function menu(title,sub){
  const t=today(),d=document.createElement('p');d.innerHTML='<b>Задания на сегодня</b><br>'+TASKS.map(([k,n,pay,l],i)=>`${t.done[i]?'✅':Math.min(t[k],n)+'/'+n} ${l} (+${pay})`).join('<br>');m.append(d);
  btn(save.music?'Музыка: вкл':'Музыка: выкл',()=>{save.music^=1;store();menu(title,sub)},'up');
  const cyc=(label,f)=>btn(label+' ▸',()=>{f();again()},'up');
- cyc(`Герой: ${['свой','Павлик','Виолетта'][save.hero]}`,()=>{save.hero=(save.hero+1)%3;if(save.hero)Object.assign(save,save.hero==1?{sex:0,cloth:1,hat:0,acc:0}:{sex:1,cloth:3,hat:1,acc:3})});
+ cyc(`Герой: ${['свой','Павлик','Виолетта','Pixel'][save.hero]}`,()=>{save.hero=(save.hero+1)%4;if(save.hero===1)Object.assign(save,{sex:0,cloth:1,hat:0,acc:0});else if(save.hero===2)Object.assign(save,{sex:1,cloth:3,hat:1,acc:3})});
  cyc(`Персонаж: ${['мужчина','женщина'][save.sex]}`,()=>save.sex^=1);
  cyc(`Одежда: цвет ${save.cloth+1}`,()=>save.cloth=(save.cloth+1)%CLOTH.length);
  cyc(`Рисунок: ${STYLE[save.style]}`,()=>save.style=(save.style+1)%4);

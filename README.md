@@ -2,8 +2,8 @@
 
 **Developer / Publisher:** PVUL  
 **Android application:** Holmogon  
-**Current version:** 1.0.3  
-**Development build:** Build 003
+**Current version:** 1.0.4  
+**Development build:** Build 004
 
 ## Overview
 
@@ -15,7 +15,8 @@ Holmogon is a 2D hill-driving game packaged as an Android WebView application. T
 - Choose vehicles and maps.
 - Drive using the on-screen gas and brake controls.
 - Collect coins and fuel, earn points, and improve the vehicle.
-- Customize vehicles and characters.
+- Customize vehicles and characters, including the new animated Pixel hero.
+- Load character sprite assets locally from the game bundle; no runtime network connection is required.
 - Track distance, records, and daily tasks.
 - Save progress in browser local storage.
 
@@ -32,6 +33,7 @@ Latest release: [Holmogon WebView Releases](https://github.com/smart222tech/holm
 ## Development
 
 - Game source: `holmogon.html`
+- Character assets: `characters/32-pixel-human-sprites/`
 - Android wrapper: `android-wrapper/`
 - Launcher icon resources: `android-wrapper/app/src/main/res/`
 - Build workflow: `.github/workflows/main.yml`
