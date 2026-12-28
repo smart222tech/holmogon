@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "publisher": "PVUL",
+  "assets": {
+    "walkingStrip": {
+      "file": "Human_Sprites_Smooth_SideWalking_strip8_0.png",
+      "width": 256,
+      "height": 32,
+      "columns": 8,
+      "rows": 1,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "runtime": true
+    },
+    "bodyAtlas": {
+      "file": "human_sprites_0.png",
+      "width": 240,
+      "height": 234,
+      "columns": 12,
+      "rows": 9,
+      "cellWidth": 20,
+      "cellHeight": 26,
+      "runtime": false
+    },
+    "hairAtlas": {
+      "file": "human_sprites_hair.png",
+      "width": 240,
+      "height": 234,
+      "columns": 12,
+      "rows": 9,
+      "cellWidth": 20,
+      "cellHeight": 26,
+      "runtime": false
+    }
+  },
+  "integrationNotes": [
+    "The 8-frame walking strip is the only character atlas currently used by the game renderer.",
+    "Body and hair atlases use a 20x26 source-cell grid and are reference sheets, not drop-in overlays for the 32x32 walking strip.",
+    "Per-cell semantic coordinates and animation-pose correspondence must be verified before enabling runtime outfit or hair compositing."
+  ]
+}
