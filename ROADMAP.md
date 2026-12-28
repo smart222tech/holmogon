@@ -2,6 +2,12 @@
 
 ## Current priorities
 
+0. **Completed in Build 006 — Character atlas geometry and CI validation**
+   - Documented the 256x32 walking strip and 240x234 body/hair reference atlases.
+   - Added a machine-readable manifest and automated PNG/grid validation.
+   - Next: visually index each reference cell and confirm matching poses/anchors before enabling outfit layers.
+
+
 0. **Completed in Build 005 — Pixel customization**
    - Added four color palettes and five accessory states for the animated Pixel hero.
    - Added JavaScript syntax validation to the Android CI workflow.
