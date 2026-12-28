@@ -19,11 +19,11 @@ for (const [name, asset] of Object.entries(manifest.assets)) {
   if (actual.width !== asset.width || actual.height !== asset.height) {
     throw new Error(`${name}: expected ${asset.width}x${asset.height}, got ${actual.width}x${actual.height}`);
   }
-  if (asset.columns * (asset.frameWidth || asset.cellWidth) !== asset.width ||
-      asset.rows * (asset.frameHeight || asset.cellHeight) !== asset.height) {
+  if (asset.columns && (asset.columns * (asset.frameWidth || asset.cellWidth) !== asset.width ||
+      asset.rows * (asset.frameHeight || asset.cellHeight) !== asset.height)) {
     throw new Error(`${name}: grid dimensions do not cover the image exactly`);
   }
-  console.log(`Validated ${name}: ${actual.width}x${actual.height}, ${asset.columns}x${asset.rows} grid`);
+  console.log(`Validated ${name}: ${actual.width}x${actual.height}, ${asset.columns ? `${asset.columns}x${asset.rows} grid` : 'no verified grid'}`);
 }
 
 console.log('Character atlas validation passed.');

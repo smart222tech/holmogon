@@ -14,9 +14,9 @@
     },
     "bodyAtlas": {
       "file": "human_sprites_0.png",
-      "width": 240,
+      "width": 360,
       "height": 234,
-      "columns": 12,
+      "columns": 18,
       "rows": 9,
       "cellWidth": 20,
       "cellHeight": 26,
@@ -24,18 +24,14 @@
     },
     "hairAtlas": {
       "file": "human_sprites_hair.png",
-      "width": 240,
+      "width": 244,
       "height": 234,
-      "columns": 12,
-      "rows": 9,
-      "cellWidth": 20,
-      "cellHeight": 26,
       "runtime": false
     }
   },
   "integrationNotes": [
     "The 5-frame walking strip is the only character atlas currently used by the game renderer.",
-    "Body and hair atlases use a 20x26 source-cell grid and are reference sheets, not drop-in overlays for the 32x32 walking strip.",
+    "Body atlas divides into 20x26 cells; the 244x234 hair sheet has no verified grid yet. Neither is a drop-in overlay for the 32x32 walking strip.",
     "Per-cell semantic coordinates and animation-pose correspondence must be verified before enabling runtime outfit or hair compositing."
   ]
 }
