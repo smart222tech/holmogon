@@ -9,7 +9,7 @@
 ## Architecture
 
 - `holmogon.html` contains the game, UI, rendering loop, audio, and local-storage save data.
-- `characters/32-pixel-human-sprites/` stores the imported CC0 character pack; the 8-frame side-walking strip is loaded locally by the Canvas renderer.
+- `characters/32-pixel-human-sprites/` stores the imported CC0 character pack; the 5-frame side-walking strip is loaded locally by the Canvas renderer.
 - `android-wrapper/` contains the native Android WebView shell.
 - `.github/workflows/main.yml` copies the HTML game and local character assets into Android assets, builds a debug APK and release AAB, and publishes both to GitHub Releases.
 
@@ -36,10 +36,11 @@
 ## Build 006 changes
 
 - Added `characters/32-pixel-human-sprites/atlas-map.json` with verified dimensions and grid geometry.
-- Added `ATLAS_MAP.md` documenting the 8-frame 32x32 walking strip and the 20x26 reference atlas cells.
+- Added `ATLAS_MAP.md` documenting the 5-frame 32x32 walking strip and the 20x26 reference atlas cells.
 - Added `scripts/validate-character-atlases.js` to validate PNG signatures, dimensions, and grid coverage in CI.
 - Added the atlas validator to GitHub Actions.
 - Incremented versionCode to 7 and versionName to 1.0.6.
+- Corrected the walking strip to its actual 160x32 / 5-frame geometry after CI identified the mismatch; renderer now checks 160px and cycles through five frames.
 - Hair/body atlases are not yet composited into the runtime character because their pose correspondence and anchors are not verified.
 
 ## Build 005 changes
@@ -69,7 +70,7 @@
 
 ## Verification state
 
-- GitHub Actions run 27 passed JavaScript syntax validation, debug APK build, Release AAB build, output checks, and GitHub Release publication.
+- GitHub Actions run 27 passed JavaScript syntax validation, debug APK build, Release AAB build, output checks, and GitHub Release publication. Build 006 run 32 initially failed the new atlas validation because the walking strip is 160x32, not 256x32; the manifest and renderer have been corrected and require a rerun.
 - Release `webview-27` contains `app-debug.apk` (97,174 bytes) and `app-release.aab` (87,343 bytes).
 - Release URL: https://github.com/smart222tech/holmogon/releases/tag/webview-27
 - Workflow URL: https://github.com/smart222tech/holmogon/actions/runs/52271605072
