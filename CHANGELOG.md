@@ -2,6 +2,23 @@
 
 All notable project changes are documented here.
 
+## [1.0.6] - Build 006 - 2026-12-28
+
+### Added
+- Added a machine-readable character atlas manifest with verified image dimensions and grid geometry.
+- Added an atlas map documenting the 8-frame 32x32 walking strip and the 20x26 reference-sheet grid.
+- Added a Node.js validator that checks PNG signatures, dimensions, and exact grid coverage.
+- Added GitHub Actions validation for character sprite assets.
+
+### Changed
+- Incremented Android `versionCode` to 7 and `versionName` to 1.0.6.
+- Updated the release workflow notes to report version 1.0.6 / versionCode 7.
+
+### Compatibility
+- No runtime character rendering or save-data behavior changed.
+- Hair/body reference atlases remain excluded from runtime compositing until per-cell pose and anchor mapping is verified.
+
+
 ## [1.0.5] - Build 005 - 2026-12-28
 
 ### Added
