@@ -4,8 +4,8 @@
 
 - App name: Holmogon
 - Application ID (package name): `com.pvul.holmogon.webview`
-- Current version: 1.0.4
-- Current versionCode: 5
+- Current version: 1.0.5
+- Current versionCode: 6
 - Minimum Android version: Android 6.0 (API 23)
 - Target / compile SDK: Android 16 (API 36)
 - Play upload format: Android App Bundle (`.aab`)

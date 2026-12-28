@@ -2,9 +2,9 @@
 
 **Project:** Holmogon WebView  
 **Publisher:** PVUL  
-**Current version:** 1.0.4  
-**Current development build:** Build 004  
-**Status:** CC0 Pixel character sprite integrated; Android 16 APK/AAB CI build passed. Real-device character QA remains pending.
+**Current version:** 1.0.5  
+**Current development build:** Build 005  
+**Status:** Pixel hero now has saved color-palette and accessory customization; Android 16 APK/AAB CI verification pending.
 
 ## Architecture
 
@@ -30,8 +30,16 @@
 - Main menu with vehicle, character, tuning, tasks, and settings tabs.
 - Persistent coin wallet and saved game state.
 - Canvas-based 2D gameplay with touch controls, vehicles, maps, fuel, coins, audio, and progression.
-- Character presets: custom vector hero, Pavlik, Violetta, and the new animated Pixel sprite hero.
+- Character presets: custom vector hero, Pavlik, Violetta, and the animated Pixel sprite hero with four color palettes and five accessory states.
 - Custom Holmogon Android launcher icon with adaptive and legacy vector resources.
+
+## Build 005 changes
+
+- Added four selectable Pixel palettes using Canvas color filters.
+- Added five accessory states with crisp pixel-art overlays.
+- Pixel customization values are persisted in the existing local-storage save object; older saves retain their existing progress and receive defaults.
+- Added Node.js syntax validation for the inline HTML game script in GitHub Actions.
+- Incremented versionCode to 6 and versionName to 1.0.5.
 
 ## Build 004 changes
 

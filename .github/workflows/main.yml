@@ -40,6 +40,11 @@ jobs:
           cp holmogon.html android-wrapper/app/src/main/assets/holmogon.html
           cp -R characters android-wrapper/app/src/main/assets/
 
+      - name: Validate game JavaScript
+        run: |
+          sed -n '/<script>/,/<\/script>/p' holmogon.html | sed '1d;$d' > "$RUNNER_TEMP/holmogon.js"
+          node --check "$RUNNER_TEMP/holmogon.js"
+
       - name: Configure Play upload signing
         env:
           UPLOAD_KEYSTORE_BASE64: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_BASE64 }}
@@ -100,4 +105,4 @@ jobs:
             android-wrapper/app/build/outputs/apk/debug/app-debug.apk \
             android-wrapper/app/build/outputs/bundle/release/app-release.aab \
             --title "Holmogon Android Build ${GITHUB_RUN_NUMBER}" \
-            --notes "Version 1.0.4 (versionCode 5), target Android API 36. $signing_note Source commit: ${GITHUB_SHA}."
+            --notes "Version 1.0.5 (versionCode 6), target Android API 36. $signing_note Source commit: ${GITHUB_SHA}."

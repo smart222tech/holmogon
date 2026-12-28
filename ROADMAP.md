@@ -2,6 +2,11 @@
 
 ## Current priorities
 
+0. **Completed in Build 005 — Pixel customization**
+   - Added four color palettes and five accessory states for the animated Pixel hero.
+   - Added JavaScript syntax validation to the Android CI workflow.
+   - Next: evaluate the source hair/clothing atlases for safe frame-by-frame integration after mapping their sprite coordinates.
+
 0. **Completed in Build 004 — Character sprite integration**
    - Added the CC0 human sprite pack and an animated Pixel hero preset.
    - Verify the sprite's scale, alignment, and animation timing on real Android devices.

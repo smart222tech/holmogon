@@ -61,7 +61,7 @@ button{font:700 18px system-ui,sans-serif;border:0;border-radius:14px;padding:12
 const $=id=>document.getElementById(id),cv=$('c');let x=cv.getContext('2d');
 const pixelHeroSprite=new Image();
 pixelHeroSprite.src='characters/32-pixel-human-sprites/Human_Sprites_Smooth_SideWalking_strip8_0.png';
-let save={coins:0,best:0,engine:0,tank:0,speed:0,map:0,car:0,own:[0],col:0,rim:0,hat:0,music:1,day:null,own2:[0],maps:[0],hero:0,mute:0,song:0,vib:1,pants:0,shoes:0,style:0,t:[0,0,0,0,0,0,0],lang:0,langChosen:false,sex:0,cloth:0,acc:0,extra:0};
+let save={coins:0,best:0,engine:0,tank:0,speed:0,map:0,car:0,own:[0],col:0,rim:0,hat:0,music:1,day:null,own2:[0],maps:[0],hero:0,mute:0,song:0,vib:1,pants:0,shoes:0,style:0,t:[0,0,0,0,0,0,0],lang:0,langChosen:false,sex:0,cloth:0,acc:0,extra:0,pixelPalette:0,pixelAccessory:0};
 try{Object.assign(save,JSON.parse(localStorage.getItem('holmogon')))}catch(e){}
 const store=()=>{try{localStorage.setItem('holmogon',JSON.stringify(save))}catch(e){}};
 let W,H,S;
@@ -242,6 +242,16 @@ const DICT=`Карта пройдена!|Karte geschafft!|Map complete!
 свой|eigener|custom
 Павлик|Pawlik|Pavlik
 Виолетта|Violetta|Violetta
+Pixel палитра|Pixel-Farbpalette|Pixel palette
+Pixel аксессуар|Pixel-Accessoire|Pixel accessory
+Классика|Klassisch|Classic
+Тёплый|Warm|Warm
+Холодный|Kühl|Cool
+Монохром|Monochrom|Monochrome
+кепка|Kappe|cap
+очки|Brille|glasses
+корона|Krone|crown
+шарф|Schal|scarf
 Вперёд|Vor|Forward
 Назад|Zurück|Back
 Пауза|Pause|Pause
@@ -361,14 +371,26 @@ const tr=t=>{t=String(t);if(!save.lang)return t;t=t.replace(/(\d) м(?![а-я])/
 const fill=x.fillText.bind(x);x.fillText=(t,a,b)=>fill(tr(t),a,b);
 const CLOTH=['#e8486b','#4aa8ff','#7be06a','#a06bff','#ff9f1c','#222831','#f4f4f4','#ff8fd0'],PANTS=['#3b4a8a','#222222','#8a5a3b','#2f7d4f','#c2455f'],SHOES=['#24163a','#ffffff','#e8486b','#ffd23f'],
 STYLE=['простая','полоски','звезда','костюм'],CLR=['нет','#5ff5e0','#ff5fa2','#ffd23f','#7be06a'],CN=['нет','бирюза','розовый','золото','зелёный'],TUNING=['Неон','След','Фары','Наклейка','Мигалка','Труба','Шины'],ACC=['нет','очки-маска','шлем','корона','шарф'],EXTRA=['нет','спойлер','флажок'];
+const PIXEL_PALETTES=[['Классика','none'],['Тёплый','hue-rotate(28deg) saturate(1.25)'],['Холодный','hue-rotate(190deg) saturate(1.2)'],['Монохром','grayscale(1) contrast(1.12)']];
+const PIXEL_ACCESSORIES=['нет','кепка','очки','корона','шарф'];
 function driver(X,Y){
  if(doll&&!drawDoll)return;
  const t=performance.now();
  if(save.hero===3&&pixelHeroSprite.complete&&pixelHeroSprite.naturalWidth>=256){
-  const frame=Math.floor(t/105)%8,smoothing=x.imageSmoothingEnabled;
+  const frame=Math.floor(t/105)%8;
+  x.save();
   x.imageSmoothingEnabled=false;
+  x.filter=(PIXEL_PALETTES[save.pixelPalette]||PIXEL_PALETTES[0])[1];
   x.drawImage(pixelHeroSprite,frame*32,0,32,32,-16,-10,32,40);
-  x.imageSmoothingEnabled=smoothing;
+  x.filter='none';
+  x.fillStyle='#252338';
+  switch(save.pixelAccessory){
+   case 1: x.fillRect(-8,-15,16,4);x.fillRect(-11,-11,22,4);x.fillRect(7,-8,8,2);x.fillStyle='#ffd23f';x.fillRect(-3,-14,6,2);break;
+   case 2: x.fillRect(-10,-2,8,4);x.fillRect(2,-2,8,4);x.fillRect(-2,-1,4,2);x.fillStyle='#65d9ee';x.fillRect(-8,-1,4,2);x.fillRect(4,-1,4,2);break;
+   case 3: x.fillStyle='#ffd23f';x.fillRect(-8,-16,16,4);x.fillRect(-8,-20,4,4);x.fillRect(-2,-23,4,7);x.fillRect(4,-19,4,3);x.fillStyle='#e8486b';x.fillRect(-1,-15,3,2);break;
+   case 4: x.fillStyle='#e8486b';x.fillRect(-9,9,18,4);x.fillRect(5,12,4,8);x.fillStyle='#ffd23f';x.fillRect(-5,10,3,2);break;
+  }
+  x.restore();
   return;
  }
  const move=state=='run'?1:.3,bob=Math.sin(t/110)*2.2*move,hair=HAT[save.hat][1],col=CLOTH[save.cloth],wild=airT>.3||doll;
@@ -629,6 +651,10 @@ function menu(title,sub){
  btn(save.music?'Музыка: вкл':'Музыка: выкл',()=>{save.music^=1;store();menu(title,sub)},'up');
  const cyc=(label,f)=>btn(label+' ▸',()=>{f();again()},'up');
  cyc(`Герой: ${['свой','Павлик','Виолетта','Pixel'][save.hero]}`,()=>{save.hero=(save.hero+1)%4;if(save.hero===1)Object.assign(save,{sex:0,cloth:1,hat:0,acc:0});else if(save.hero===2)Object.assign(save,{sex:1,cloth:3,hat:1,acc:3})});
+ if(save.hero===3){
+  cyc(`Pixel палитра: ${PIXEL_PALETTES[save.pixelPalette][0]}`,()=>save.pixelPalette=(save.pixelPalette+1)%PIXEL_PALETTES.length);
+  cyc(`Pixel аксессуар: ${PIXEL_ACCESSORIES[save.pixelAccessory]}`,()=>save.pixelAccessory=(save.pixelAccessory+1)%PIXEL_ACCESSORIES.length);
+ }
  cyc(`Персонаж: ${['мужчина','женщина'][save.sex]}`,()=>save.sex^=1);
  cyc(`Одежда: цвет ${save.cloth+1}`,()=>save.cloth=(save.cloth+1)%CLOTH.length);
  cyc(`Рисунок: ${STYLE[save.style]}`,()=>save.style=(save.style+1)%4);
@@ -652,7 +678,7 @@ function layout(a,b){
  for(const e of all){
   const t=e.textContent;
   if(e.className.includes('cars')||/^(Карта|Ещё)/.test(t))pages[0].push(e);
-  else if(/^(Герой|Персонаж|Одежда|Аксессуар|Кепка|Рисунок|Штаны|Обувь)/.test(t)&&e.tagName=='BUTTON')pages[1].push(e);
+  else if(/^(Герой|Персонаж|Одежда|Аксессуар|Кепка|Рисунок|Штаны|Обувь|Pixel палитра|Pixel аксессуар)/.test(t)&&e.tagName=='BUTTON')pages[1].push(e);
   else if(/^(Мотор|Скорость|Бак|Цвет|Диски|Тюнинг|Неон|След|Фары|Наклейка|Мигалка|Труба|Шины)/.test(t)&&e.tagName=='BUTTON')pages[2].push(e);
   else if(/^Задания/.test(t))pages[3].push(e);
   else if(/^(Музыка|Звук|Мелодия|Вибрация)/.test(t))pages[4].push(e);

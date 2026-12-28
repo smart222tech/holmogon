@@ -2,6 +2,23 @@
 
 All notable project changes are documented here.
 
+## [1.0.5] - Build 005 - 2026-12-28
+
+### Added
+- Added four saved Pixel color palettes: Classic, Warm, Cool, and Monochrome.
+- Added five Pixel accessory states: none, cap, glasses, crown, and scarf.
+- Added crisp pixel-art accessory overlays and Canvas color filters to the animated Pixel hero.
+- Added a Node.js syntax validation step for the inline game JavaScript in GitHub Actions.
+
+### Changed
+- Pixel palette and accessory selectors appear only when the Pixel hero is selected.
+- Saved palette/accessory selections are stored in the existing Holmogon local-storage save object.
+- Incremented Android `versionCode` to 6 and `versionName` to 1.0.5.
+
+### Compatibility
+- Existing saves receive default Pixel customization values without resetting coins, progress, vehicle, map, or upgrades.
+- Existing custom, Pavlik, and Violetta rendering remains unchanged.
+
 ## [1.0.4] - Build 004 - 2026-12-28
 
 ### Added

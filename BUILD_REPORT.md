@@ -1,5 +1,72 @@
 # Build Report
 
+## BUILD REPORT — Build 005
+
+**Date:** 2026-12-28  
+**Project:** Holmogon WebView  
+**Version:** 1.0.5  
+**Publisher:** PVUL
+
+### 1. Completed changes
+
+- Added four selectable Pixel color palettes: Classic, Warm, Cool, and Monochrome.
+- Added five Pixel accessory states: none, cap, glasses, crown, and scarf.
+- Added pixel-art overlays rendered directly in Canvas and palette filters applied only to the Pixel sprite.
+- Added a Node.js syntax check for the game's inline JavaScript to the Android workflow.
+- Incremented versionCode to 6 and versionName to 1.0.5.
+
+### 2. New features
+
+- Pixel-specific customization appears only when the Pixel hero is selected.
+- Palette and accessory selections persist in the existing localStorage save object.
+- The sprite keeps its eight-frame animation and existing vehicle integration.
+
+### 3. Bug fixes
+
+- New save properties have defaults, so existing saved games retain coins, records, selected vehicle/map, and upgrades.
+- Existing vector character presets and their controls remain available.
+
+### 4. Visual and gameplay improvements
+
+- Added warm, cool, monochrome, and classic Pixel looks.
+- Added cap, glasses, crown, and scarf overlays with nearest-neighbor rendering.
+- No vehicle physics, scoring, wallet, fuel, or progression formulas were intentionally changed.
+
+### 5. Technical improvements
+
+- Uses Canvas `filter` only around the Pixel sprite draw call and resets state via save/restore.
+- Accessory overlays are drawn in integer pixel coordinates.
+- CI runs `node --check` against the extracted inline game script before Android compilation.
+
+### 6. Build status
+
+- **Build:** 005
+- **Version:** 1.0.5
+- **versionCode:** 6
+- **Target SDK:** 36
+- **CI:** Pending execution after commit.
+- **APK/AAB:** Not yet verified for this build.
+- **Runtime:** Real-device palette rendering and accessory alignment still require device QA.
+
+### 7. What to improve next
+
+1. **Pixel sprite atlas mapping** — Map source hair/clothing sheet coordinates and integrate true outfit/hair layers. **Priority: High.** Avoids guessing sprite-cell boundaries and prevents misaligned overlays.
+2. **Pixel animation states** — Add idle, airborne, and crash states if matching frames are available. **Priority: Medium.** Makes the character more expressive.
+3. **Android visual QA** — Verify palette filters and accessories across vehicle types and screen densities. **Priority: High.** Confirms Canvas rendering consistency on WebView.
+
+### 8. Long-term roadmap
+
+- Expand the character library with more CC0 sprites and selectable outfits.
+- Add more animated driver states (idle, airborne, crash).
+- Continue Android 16 compatibility and Play release QA.
+
+### 9. Recommended next build
+
+**Build 006 — Sprite Atlas Mapping & Outfit Layers**
+- Determine exact frame and layer boundaries in the imported body, hair, and clothing sheets.
+- Add selectable hair/outfit variants only after verifying atlas coordinates.
+- Preserve the existing Pixel palette/accessory settings and all other character presets.
+
 ## BUILD REPORT — Build 004
 
 **Date:** 2026-12-28  
