@@ -2,9 +2,9 @@
 
 **Project:** Holmogon WebView  
 **Publisher:** PVUL  
-**Current version:** 1.0.5  
-**Current development build:** Build 005  
-**Status:** Pixel hero now has saved color-palette and accessory customization; Android 16 APK/AAB build and release publication steps passed in GitHub Actions run 27.
+**Current version:** 1.0.6  
+**Current development build:** Build 006  
+**Status:** Pixel hero retains saved palette/accessory customization; Build 006 adds verified atlas geometry metadata and automated asset validation. Android build/release verification is pending.
 
 ## Architecture
 
@@ -18,8 +18,8 @@
 - Application ID: `com.pvul.holmogon.webview` (keep stable after Play Console creation).
 - minSdk: 23 (Android 6.0).
 - compileSdk / targetSdk: 36 (Android 16).
-- versionCode: 5.
-- versionName: 1.0.4.
+- versionCode: 7.
+- versionName: 1.0.6.
 - Android Gradle Plugin: 8.13.2.
 - Gradle: 8.13.
 - Play distribution format: AAB.
@@ -32,6 +32,15 @@
 - Canvas-based 2D gameplay with touch controls, vehicles, maps, fuel, coins, audio, and progression.
 - Character presets: custom vector hero, Pavlik, Violetta, and the animated Pixel sprite hero with four color palettes and five accessory states.
 - Custom Holmogon Android launcher icon with adaptive and legacy vector resources.
+
+## Build 006 changes
+
+- Added `characters/32-pixel-human-sprites/atlas-map.json` with verified dimensions and grid geometry.
+- Added `ATLAS_MAP.md` documenting the 8-frame 32x32 walking strip and the 20x26 reference atlas cells.
+- Added `scripts/validate-character-atlases.js` to validate PNG signatures, dimensions, and grid coverage in CI.
+- Added the atlas validator to GitHub Actions.
+- Incremented versionCode to 7 and versionName to 1.0.6.
+- Hair/body atlases are not yet composited into the runtime character because their pose correspondence and anchors are not verified.
 
 ## Build 005 changes
 
