@@ -1,0 +1,18 @@
+name: Apply build 007
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git switch -c build-007-stability
+          unzip -o holmogon-build-007.zip -x '.github/*'
+          git rm -q holmogon-build-007.zip Holmogon.apk holmogon.keystore 'files (1).zip' README.txt
+          git add android-wrapper characters scripts
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git commit -m "fix: back button, pause, atlas validation; remove stray files"
+          git push origin build-007-stability
