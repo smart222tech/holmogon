@@ -4,7 +4,7 @@
 **Publisher:** PVUL  
 **Current version:** 1.0.5  
 **Current development build:** Build 005  
-**Status:** Pixel hero now has saved color-palette and accessory customization; Android 16 APK/AAB CI verification pending.
+**Status:** Pixel hero now has saved color-palette and accessory customization; Android 16 APK/AAB build and release publication steps passed in GitHub Actions run 27.
 
 ## Architecture
 
@@ -60,7 +60,12 @@
 
 ## Verification state
 
-- GitHub Actions run 26 completed the debug APK build, Release AAB build, output checks, and GitHub Release publication successfully.
+- GitHub Actions run 27 passed JavaScript syntax validation, debug APK build, Release AAB build, output checks, and GitHub Release publication.
+- Release `webview-27` contains `app-debug.apk` (97,174 bytes) and `app-release.aab` (87,343 bytes).
+- Release URL: https://github.com/smart222tech/holmogon/releases/tag/webview-27
+- Workflow URL: https://github.com/smart222tech/holmogon/actions/runs/52271605072
+
+- Previous Build 004 run 26 completed successfully.
 - Release `webview-26` contains `app-debug.apk` (96,540 bytes) and `app-release.aab` (86,819 bytes).
 - Release URL: https://github.com/smart222tech/holmogon/releases/tag/webview-26
 - The Android package step successfully copied the local `characters/` directory alongside `holmogon.html`.

@@ -44,8 +44,11 @@
 - **Version:** 1.0.5
 - **versionCode:** 6
 - **Target SDK:** 36
-- **CI:** Pending execution after commit.
-- **APK/AAB:** Not yet verified for this build.
+- **CI:** JavaScript validation, Android builds, output checks, and release publication steps passed — GitHub Actions run 27.
+- **APK:** Debug APK generated and published (97,174 bytes).
+- **AAB:** Release AAB generated and published (87,343 bytes); unsigned because upload-key secrets are not configured.
+- **GitHub Release:** https://github.com/smart222tech/holmogon/releases/tag/webview-27
+- **Workflow:** https://github.com/smart222tech/holmogon/actions/runs/52271605072
 - **Runtime:** Real-device palette rendering and accessory alignment still require device QA.
 
 ### 7. What to improve next
