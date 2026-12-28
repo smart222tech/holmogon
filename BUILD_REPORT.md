@@ -1,5 +1,74 @@
 # Build Report
 
+## BUILD REPORT — Build 006
+
+**Date:** 2026-12-28  
+**Project:** Holmogon WebView  
+**Version:** 1.0.6  
+**Publisher:** PVUL
+
+### 1. Completed changes
+
+- Added a machine-readable atlas manifest for the Pixel character source images.
+- Documented the 8-frame 256x32 walking strip and the 240x234 body/hair reference atlases.
+- Added a 12x9 grid definition with 20x26 source cells for both reference atlases.
+- Added automated PNG signature, dimension, and grid-coverage validation.
+- Added the validator to GitHub Actions.
+- Incremented versionCode to 7 and versionName to 1.0.6.
+
+### 2. New features
+
+- Build-time atlas validation now detects missing/corrupt source images and geometry drift.
+- The atlas map gives future outfit/hair integration a consistent source of dimensions and cell geometry.
+
+### 3. Bug fixes
+
+- No gameplay bug fix was required in this mapping cycle.
+- Prevented unverified atlas cells from being treated as direct 32x32 overlays.
+
+### 4. Visual and gameplay improvements
+
+- No runtime visual changes in this build. Existing Pixel animation, palettes, and accessories remain unchanged.
+- This is intentional: body/hair reference sheets use 20x26 cells, while the live walking strip uses 32x32 frames. Direct compositing without pose and anchor verification could visibly misalign the character.
+
+### 5. Technical improvements
+
+- Added `characters/32-pixel-human-sprites/atlas-map.json`.
+- Added `characters/32-pixel-human-sprites/ATLAS_MAP.md`.
+- Added `scripts/validate-character-atlases.js`.
+- CI now validates all declared PNG source dimensions and exact grid coverage before Android compilation.
+
+### 6. Build status
+
+- **Build:** 006
+- **Version:** 1.0.6
+- **versionCode:** 7
+- **Target SDK:** 36
+- **CI:** Pending execution after commit.
+- **APK/AAB:** Not yet verified for this build.
+- **Runtime:** Existing runtime renderer is unchanged; no new hair/outfit layer is claimed as implemented.
+
+### 7. What to improve next
+
+1. **Per-cell visual atlas index** — Label actual hair/clothing cells, facing directions, and pose variants. **Priority: High.** Geometry alone is not enough to safely composite layers.
+2. **Pixel outfit compositing** — Add matching body/clothing/hair layers to all eight walking frames once coordinates and anchors are confirmed. **Priority: High.**
+3. **Android visual QA** — Verify the Pixel sprite on different vehicle types and screen densities. **Priority: Medium.**
+
+### 8. Long-term roadmap
+
+- Expand Pixel customization with genuine hair and outfit layers.
+- Add idle, airborne, and crash animation states when compatible source frames are available.
+- Continue Android 16 compatibility and Google Play release QA.
+
+### 9. Recommended next build
+
+**Build 007 — Pixel Atlas Cell Index & Layer Prototype**
+- Produce a visual index of each 20x26 reference cell.
+- Identify compatible side-facing hair/clothing pieces and their anchors.
+- Prototype compositing against all eight walking frames; keep the feature behind a safe fallback until alignment is confirmed.
+
+---
+
 ## BUILD REPORT — Build 005
 
 **Date:** 2026-12-28  
