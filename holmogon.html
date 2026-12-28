@@ -376,8 +376,8 @@ const PIXEL_ACCESSORIES=['нет','кепка','очки','корона','шар
 function driver(X,Y){
  if(doll&&!drawDoll)return;
  const t=performance.now();
- if(save.hero===3&&pixelHeroSprite.complete&&pixelHeroSprite.naturalWidth>=256){
-  const frame=Math.floor(t/105)%8;
+ if(save.hero===3&&pixelHeroSprite.complete&&pixelHeroSprite.naturalWidth>=160){
+  const frame=Math.floor(t/105)%5;
   x.save();
   x.imageSmoothingEnabled=false;
   x.filter=(PIXEL_PALETTES[save.pixelPalette]||PIXEL_PALETTES[0])[1];
