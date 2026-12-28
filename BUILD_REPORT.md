@@ -7,10 +7,12 @@
 **Version:** 1.0.6  
 **Publisher:** PVUL
 
+**CI correction:** Run #32 exposed an incorrect assumed walking-strip size. The source PNG is 160x32 (five 32x32 frames), not 256x32 (eight frames). The manifest, renderer width guard, frame cycle, and atlas documentation have been corrected. Run #32 failed before APK/AAB compilation; a fresh run is required.
+
 ### 1. Completed changes
 
 - Added a machine-readable atlas manifest for the Pixel character source images.
-- Documented the 8-frame 256x32 walking strip and the 240x234 body/hair reference atlases.
+- Documented the 5-frame 160x32 walking strip and the 240x234 body/hair reference atlases.
 - Added a 12x9 grid definition with 20x26 source cells for both reference atlases.
 - Added automated PNG signature, dimension, and grid-coverage validation.
 - Added the validator to GitHub Actions.
@@ -23,12 +25,13 @@
 
 ### 3. Bug fixes
 
-- No gameplay bug fix was required in this mapping cycle.
+- Corrected a real Pixel rendering defect: the runtime width guard expected 256px although the source image is 160px.
+- Corrected animation cycling from eight frames to the five frames actually present in the image.
 - Prevented unverified atlas cells from being treated as direct 32x32 overlays.
 
 ### 4. Visual and gameplay improvements
 
-- No runtime visual changes in this build. Existing Pixel animation, palettes, and accessories remain unchanged.
+- No runtime visual changes in this build. Existing Pixel palettes and accessories remain unchanged; the animation now correctly uses the five available frames.
 - This is intentional: body/hair reference sheets use 20x26 cells, while the live walking strip uses 32x32 frames. Direct compositing without pose and anchor verification could visibly misalign the character.
 
 ### 5. Technical improvements
@@ -44,7 +47,7 @@
 - **Version:** 1.0.6
 - **versionCode:** 7
 - **Target SDK:** 36
-- **CI:** Pending execution after commit.
+- **CI:** Initial run #32 failed at atlas validation; corrected source and metadata committed, rerun pending.
 - **APK/AAB:** Not yet verified for this build.
 - **Runtime:** Existing runtime renderer is unchanged; no new hair/outfit layer is claimed as implemented.
 
@@ -88,7 +91,7 @@
 
 - Pixel-specific customization appears only when the Pixel hero is selected.
 - Palette and accessory selections persist in the existing localStorage save object.
-- The sprite keeps its eight-frame animation and existing vehicle integration.
+- The sprite uses its five-frame source animation and existing vehicle integration.
 
 ### 3. Bug fixes
 
