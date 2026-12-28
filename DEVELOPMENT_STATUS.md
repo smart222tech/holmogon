@@ -4,7 +4,7 @@
 **Publisher:** PVUL  
 **Current version:** 1.0.4  
 **Current development build:** Build 004  
-**Status:** CC0 Pixel character sprite integrated; Android 16 APK/AAB CI verification pending.
+**Status:** CC0 Pixel character sprite integrated; Android 16 APK/AAB CI build passed. Real-device character QA remains pending.
 
 ## Architecture
 
@@ -52,8 +52,10 @@
 
 ## Verification state
 
-- GitHub Actions run 25 completed the debug APK build, Release AAB build, output checks, and GitHub Release publication successfully.
-- Release `webview-25` contains `app-debug.apk` and `app-release.aab`.
+- GitHub Actions run 26 completed the debug APK build, Release AAB build, output checks, and GitHub Release publication successfully.
+- Release `webview-26` contains `app-debug.apk` (96,540 bytes) and `app-release.aab` (86,819 bytes).
+- Release URL: https://github.com/smart222tech/holmogon/releases/tag/webview-26
+- The Android package step successfully copied the local `characters/` directory alongside `holmogon.html`.
 - Upload signing secrets were not configured; therefore the published AAB is unsigned and is not yet uploadable to Google Play.
 - A signed Play-uploadable AAB requires the user's upload keystore and four GitHub Actions repository secrets.
 - Google Play Console listing, declarations, and real-device QA are not yet completed.

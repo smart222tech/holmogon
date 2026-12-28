@@ -43,8 +43,11 @@
 - **Version:** 1.0.4
 - **versionCode:** 5
 - **Target SDK:** 36
-- **CI:** Pending execution after commit.
-- **APK/AAB:** Not yet verified for this build.
+- **CI:** Successful — GitHub Actions run 26.
+- **APK:** Debug APK generated and published (96,540 bytes).
+- **AAB:** Release AAB generated and published (86,819 bytes); unsigned because upload-key secrets are not configured.
+- **GitHub Release:** https://github.com/smart222tech/holmogon/releases/tag/webview-26
+- **Workflow:** https://github.com/smart222tech/holmogon/actions/runs/52267175294
 - **Runtime:** Real-device alignment and animation checks still required.
 
 ### 7. What to improve next
