@@ -101,7 +101,8 @@
 - [x] PNG signature, dimension and grid/padding validation.
 - [x] MP3 downloads and package step.
 - [x] Debug APK build.
-- [x] Release AAB build with configured upload signing.
+- [x] Release AAB export for validation.
+- [ ] Signed Play AAB: pending; the current AAB is unsigned because the upload-signing GitHub Secrets are not configured.
 - CI: [run #52562582655](https://github.com/smart222tech/holmogon/actions/runs/52562582655).
 - Release: [webview-46](https://github.com/smart222tech/holmogon/releases/tag/webview-46).
 - [ ] Physical-device install and runtime test.
