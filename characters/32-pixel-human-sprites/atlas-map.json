@@ -14,9 +14,9 @@
     },
     "bodyAtlas": {
       "file": "human_sprites_0.png",
-      "width": 240,
+      "width": 360,
       "height": 234,
-      "columns": 12,
+      "columns": 18,
       "rows": 9,
       "cellWidth": 20,
       "cellHeight": 26,
@@ -24,13 +24,14 @@
     },
     "hairAtlas": {
       "file": "human_sprites_hair.png",
-      "width": 240,
+      "width": 244,
       "height": 234,
       "columns": 12,
       "rows": 9,
       "cellWidth": 20,
       "cellHeight": 26,
-      "runtime": false
+      "runtime": false,
+      "paddingRight": 4
     }
   },
   "integrationNotes": [
