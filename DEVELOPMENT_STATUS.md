@@ -2,9 +2,9 @@
 
 **Project:** Holmogon WebView  
 **Publisher:** PVUL  
-**Current version:** 1.0.7  
-**Current development build:** Build 007  
-**Status:** Build 007 adds bundled offline CC0 sound effects and corrects atlas geometry validation. CI APK/AAB export passed; physical-device verification remains pending.
+**Current version:** 1.0.8  
+**Current development build:** Build 008  
+**Status:** Build 008 contains a critical runtime fix for a gameplay freeze triggered when SFX playback was called from outside its original function scope. CI and physical-device verification are pending.
 
 ## Architecture
 
@@ -106,3 +106,10 @@
 - CI: [run #52562582655](https://github.com/smart222tech/holmogon/actions/runs/52562582655).
 - Release: [webview-46](https://github.com/smart222tech/holmogon/releases/tag/webview-46).
 - [ ] Physical-device install and runtime test.
+
+
+## Build 008 — Critical runtime fix
+- `assetSfx()` and its audio file/player cache are now declared at game scope and are accessible to pickup and crash handlers.
+- Root cause: the helper was nested inside `hazards()`, while `step()` and other gameplay functions invoked it. The resulting `ReferenceError` escaped the animation loop and prevented subsequent frames from being scheduled.
+- Android version: 1.0.8 / versionCode 9.
+- CI verification: pending. Physical Android runtime test: pending.
