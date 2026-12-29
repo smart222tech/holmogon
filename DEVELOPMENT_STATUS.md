@@ -2,9 +2,9 @@
 
 **Project:** Holmogon WebView  
 **Publisher:** PVUL  
-**Current version:** 1.0.6  
-**Current development build:** Build 006  
-**Status:** Pixel hero retains saved palette/accessory customization; Build 006 adds verified atlas geometry metadata and automated asset validation. Android build/release verification is pending.
+**Current version:** 1.0.7  
+**Current development build:** Build 007  
+**Status:** Build 007 adds bundled offline CC0 sound effects and corrects atlas geometry validation. CI APK/AAB export passed; physical-device verification remains pending.
 
 ## Architecture
 
@@ -88,3 +88,20 @@
 - The game stores progress in WebView local storage; clearing app data removes that local progress.
 - Android 16 edge-to-edge behavior needs device verification.
 - CI does not publish directly to Google Play Console.
+
+
+## Build 007 asset integration
+- Five SFXMint CC0-1.0 MP3 samples are downloaded during CI and packaged under the Android WebView assets.
+- Jump/stunt, soft collision, crash, coin/reward and fuel/power-up events use local samples; procedural engine sound and selectable music are unchanged.
+- Atlas manifest and validator now match the actual body/hair PNG dimensions, including the 4 px hair-sheet right padding.
+- Android version: 1.0.7 / code 8.
+
+## Validation
+- [x] JavaScript syntax validation.
+- [x] PNG signature, dimension and grid/padding validation.
+- [x] MP3 downloads and package step.
+- [x] Debug APK build.
+- [x] Release AAB build with configured upload signing.
+- CI: [run #52562582655](https://github.com/smart222tech/holmogon/actions/runs/52562582655).
+- Release: [webview-46](https://github.com/smart222tech/holmogon/releases/tag/webview-46).
+- [ ] Physical-device install and runtime test.
