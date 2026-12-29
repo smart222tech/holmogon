@@ -2,8 +2,8 @@
 
 **Developer / Publisher:** PVUL  
 **Android application:** Holmogon  
-**Current version:** 1.0.6  
-**Development build:** Build 006
+**Current version:** 1.0.7  
+**Development build:** Build 007
 
 ## Overview
 
@@ -44,3 +44,15 @@ See [CHANGELOG.md](CHANGELOG.md), [ROADMAP.md](ROADMAP.md), [DEVELOPMENT_STATUS.
 ## Branding
 
 Created and maintained under the **PVUL** developer / publisher identity.
+
+
+## Build 007 — Offline audio upgrade
+- Added five SFXMint CC0-1.0 sound effects for jump/stunt, soft collision, crash, coin/reward and fuel/power-up events.
+- The Android build downloads the MP3s during CI and packages them in the local WebView assets directory; runtime playback is offline.
+- Existing procedural engine audio and all ten selectable music patterns remain unchanged.
+- Corrected the character atlas manifest to the verified source dimensions: body sheet 360×234 (18×9 cells), hair sheet 244×234 (12×9 cells plus 4 px right padding). The atlas validator now checks declared edge padding.
+- Android version: 1.0.7 / versionCode 8.
+- Build verification: [GitHub Actions run #52562582655](https://github.com/smart222tech/holmogon/actions/runs/52562582655).
+- APK and signed Play AAB are published as [webview-46 release assets](https://github.com/smart222tech/holmogon/releases/tag/webview-46).
+
+See [AUDIO_CREDITS.md](AUDIO_CREDITS.md) and [character atlas map](characters/32-pixel-human-sprites/ATLAS_MAP.md).
