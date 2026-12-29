@@ -285,3 +285,30 @@
 - Generate and verify a signed AAB.
 - Test on Android 16 and existing supported Android devices.
 - Address edge-to-edge or WebView compatibility issues found in testing.
+
+
+## BUILD REPORT — Build 007
+
+**Date:** 2026-12-29  
+**Project:** Holmogon WebView  
+**Version:** 1.0.7 / versionCode 8  
+**Publisher:** PVUL
+
+### Implemented
+- Downloaded and packaged five SFXMint CC0-1.0 audio samples for offline playback.
+- Mapped samples to jump/stunt, collision, crash, coin/reward and fuel/power-up events.
+- Preserved the existing procedural engine audio and all ten selectable music patterns.
+- Corrected body and hair atlas dimensions and grid validation; hair atlas includes explicit 4 px right-edge padding.
+
+### Validation
+- JavaScript syntax: PASS.
+- Atlas validation: PASS.
+- CC0 audio download/package: PASS.
+- Android debug APK: PASS.
+- Release AAB: PASS; configured upload signing detected.
+- CI: [run #52562582655](https://github.com/smart222tech/holmogon/actions/runs/52562582655).
+- Release assets: [webview-46](https://github.com/smart222tech/holmogon/releases/tag/webview-46).
+- Physical device test: NOT RUN.
+
+### Rights
+The five new sound effects are from a dataset declaring CC0-1.0. Existing character sprite rights remain as documented in the existing asset license records.
