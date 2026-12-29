@@ -312,3 +312,26 @@
 
 ### Rights
 The five new sound effects are from a dataset declaring CC0-1.0. Existing character sprite rights remain as documented in the existing asset license records.
+
+
+## BUILD REPORT — Build 008
+
+**Date:** 2026-12-29  
+**Project:** Holmogon WebView  
+**Version:** 1.0.8 / versionCode 9  
+**Priority:** Critical gameplay freeze stabilization
+
+### Root cause
+The `assetSfx()` helper and its sound-file/player cache were declared inside `hazards()`. Gameplay collection logic in `step()` and crash handling call `assetSfx()` from outside that function's lexical scope. When the player reached a pickup or a crash event invoked the helper, JavaScript raised a `ReferenceError`. The exception escaped `loop()` before its next `requestAnimationFrame()` call, leaving the game visually frozen.
+
+### Fix
+- Moved `SFX_FILES`, the cached audio players, and `assetSfx()` to global game scope.
+- Kept local/offline audio paths and existing SFX behavior.
+- Made resetting an audio element's `currentTime` tolerant of browser media state exceptions.
+- Incremented Android version to 1.0.8 / versionCode 9.
+
+### Verification
+- Source-level root cause identified by lexical-scope inspection.
+- JavaScript syntax and Android build: pending GitHub Actions.
+- Physical-device runtime verification: pending; must confirm sustained driving and coin/fuel pickup behavior.
+- No claim of device-level success is made yet.
