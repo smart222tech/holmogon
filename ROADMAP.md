@@ -49,3 +49,10 @@
 - [ ] Configure the four Android upload-signing GitHub Secrets and produce a Play-uploadable signed AAB.
 - [ ] Install and test the new APK on a physical Android device.
 - [ ] Visually index character atlas cells before enabling new outfit/hair compositing.
+
+
+## Build 008 — Gameplay freeze stabilization (in progress)
+- [x] Move the SFX playback helper to shared game scope; it was previously inaccessible to gameplay pickup/crash handlers.
+- [x] Increment Android version to 1.0.8 / versionCode 9.
+- [ ] Verify JavaScript syntax and Android APK/AAB build in CI.
+- [ ] Install and verify gameplay on a physical Android device, including coin/fuel pickups and sustained driving.
