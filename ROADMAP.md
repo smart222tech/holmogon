@@ -45,6 +45,7 @@
 - [x] Bundle audio in the Android WebView package for offline playback.
 - [x] Preserve procedural engine audio and selectable music.
 - [x] Correct body/hair atlas dimensions and edge-padding validation.
-- [x] Build APK and Play AAB with version 1.0.7 / code 8.
+- [x] Build debug APK and unsigned validation AAB with version 1.0.7 / code 8.
+- [ ] Configure the four Android upload-signing GitHub Secrets and produce a Play-uploadable signed AAB.
 - [ ] Install and test the new APK on a physical Android device.
 - [ ] Visually index character atlas cells before enabling new outfit/hair compositing.
