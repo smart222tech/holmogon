@@ -38,3 +38,13 @@
 - Additional environments and vehicle-specific handling.
 - Optional cloud backup/export of progress.
 - Automated browser-based smoke tests for critical UI transitions.
+
+
+## Build 007 — Offline audio and atlas validation (completed)
+- [x] Add CC0 jump, collision, crash, coin and power-up samples.
+- [x] Bundle audio in the Android WebView package for offline playback.
+- [x] Preserve procedural engine audio and selectable music.
+- [x] Correct body/hair atlas dimensions and edge-padding validation.
+- [x] Build APK and Play AAB with version 1.0.7 / code 8.
+- [ ] Install and test the new APK on a physical Android device.
+- [ ] Visually index character atlas cells before enabling new outfit/hair compositing.
