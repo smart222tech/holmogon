@@ -113,4 +113,4 @@ All notable project changes are documented here.
 - versionName: 1.0.7
 - versionCode: 8
 - CI: [run #52562582655](https://github.com/smart222tech/holmogon/actions/runs/52562582655)
-- Release assets: [webview-46](https://github.com/smart222tech/holmogon/releases/tag/webview-46)
+- Release assets: [webview-46](https://github.com/smart222tech/holmogon/releases/tag/webview-46); debug APK and unsigned validation AAB. Signed Play AAB remains pending upload-key secrets.
