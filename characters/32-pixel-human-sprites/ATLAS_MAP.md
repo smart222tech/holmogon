@@ -9,10 +9,10 @@
 | Asset | Image size | Grid | Cell size | Current runtime use |
 |---|---:|---:|---:|---|
 | `Human_Sprites_Smooth_SideWalking_strip8_0.png` | 160 × 32 | 5 × 1 | 32 × 32 | Yes — Pixel walking animation |
-| `human_sprites_0.png` | 240 × 234 | 12 × 9 | 20 × 26 | No — reference atlas |
-| `human_sprites_hair.png` | 240 × 234 | 12 × 9 | 20 × 26 | No — reference atlas |
+| `human_sprites_0.png` | 360 × 234 | 18 × 9 | 20 × 26 | No — reference atlas |
+| `human_sprites_hair.png` | 244 × 234 | 12 × 9 + 4 px right padding | 20 × 26 | No — reference atlas |
 
-The 240 × 234 reference sheets divide exactly into twelve 20-pixel columns and nine 26-pixel rows. This documents geometric cell boundaries only; it does not claim that every cell contains a sprite or that cells correspond one-to-one with the walking animation.
+The body atlas is 360 × 234 and divides into eighteen 20-pixel columns and nine 26-pixel rows. The hair atlas is 244 × 234: twelve 20-pixel columns and nine 26-pixel rows, plus 4 pixels of right-edge padding. This documents geometric cell boundaries only; it does not claim that every cell contains a sprite or that cells correspond one-to-one with the walking animation.
 
 ## Integration constraints
 

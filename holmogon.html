@@ -133,7 +133,8 @@ function beep(f,d,type='square',v=.08){
  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(au.destination);o.start(t);o.stop(t+d);
 }
 function crash(soft){
- if(soft){beep(120,.2,'sawtooth',.2);return}
+  if(assetSfx(soft?'bonk':'fall'))return;
+  if(soft){beep(120,.2,'sawtooth',.2);return}
  const q=CRY[C.d];if(q){cry(...q);return}
  if(!au||save.mute)return;const n=au.sampleRate*.5,buf=au.createBuffer(1,n,au.sampleRate),d=buf.getChannelData(0);
  for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**2;
@@ -171,6 +172,19 @@ function hazards(){
  if(puddle(a.x)&&ground(a.x)-a.y<R+4){
   if(time>slipT){slipT=time+1;say('Скользко!');beep(180,.3,'sine',.2)}
   const k=(Math.random()-.5)*.5;a.y+=k;b.y-=k;for(const p of [a,b,c])p.px+=(p.x-p.px)*.012;
+ }
+ const SFX_FILES={jump:'cartoon-boing-01.mp3',bonk:'cartoon-bonk-01.mp3',fall:'body-fall-01.mp3',coin:'casino-jackpot-chime-01.mp3',power:'angelic-choir-01.mp3'};
+ const sfxPlayers={};
+ function assetSfx(kind){
+  if(save.mute)return false;
+  const file=SFX_FILES[kind];if(!file)return false;
+  try{
+   let player=sfxPlayers[kind];
+   if(!player){player=new Audio('audio/'+file);player.preload='auto';player.volume=.58;sfxPlayers[kind]=player}
+   player.pause();player.currentTime=0;
+   const pending=player.play();if(pending&&pending.catch)pending.catch(()=>{});
+   return true;
+  }catch(e){return false}
  }
  const n=Math.floor(a.x/1300),h=n*1300+700;
  if(n>0&&n%3==0&&!hay[n]&&C.kind!='boat'&&Math.abs(b.x-h)<22&&ground(h)-b.y<R+28){
@@ -597,8 +611,8 @@ function step(){
    if(it.k){
     if(it.k=='n'){nitro=3;say('Нитро!')}else if(it.k=='m'){magnet=8;say('Магнит!')}else if(it.k=='s'){shield=1;say('Щит!')}
     else{for(const p of [a,b,c]){p.px+=(p.x-p.px)*.5}got+=10;say('Ящик разбит! +10');buzz()}
-    beep(660,.2);
-   }else if(it.f){fuel=100;beep(300,.3)}else{got+=5;beep(988,.08);setTimeout(()=>beep(1319,.25,'triangle',.12),70)}
+    if(!assetSfx('coin'))beep(660,.2);
+   }else if(it.f){fuel=100;if(!assetSfx('power'))beep(300,.3)}else{got+=5;if(!assetSfx('coin')){beep(988,.08);setTimeout(()=>beep(1319,.25,'triangle',.12),70)}}
   }
  }
  if(ground(c.x)-c.y<11){
@@ -616,7 +630,7 @@ function tricks(touch){
  if(!touch){airT+=dt;rot+=d;return}
  if(airT>.5){
   const flips=Math.floor((Math.abs(rot)+1)/(2*Math.PI)),pts=Math.round(airT*20)+flips*100;
-  score+=pts;got+=flips*10;if(flips)burst(a.x+35,a.y-60,50);shake=Math.max(shake,Math.min(8,airT*5));flipsRun+=flips;note=(flips?`Сальто x${flips}! +`:'Прыжок! +')+pts;noteT=performance.now()+1500;beep(520,.25);
+  score+=pts;got+=flips*10;if(flips)burst(a.x+35,a.y-60,50);shake=Math.max(shake,Math.min(8,airT*5));flipsRun+=flips;note=(flips?`Сальто x${flips}! +`:'Прыжок! +')+pts;noteT=performance.now()+1500;if(!assetSfx('jump'))beep(520,.25);
  }
  airT=0;rot=0;
 }

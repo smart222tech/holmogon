@@ -37,11 +37,25 @@ jobs:
       - name: Install Android SDK 36
         run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
 
+      - name: Download curated CC0 game sound effects
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p audio
+          BASE="https://huggingface.co/datasets/flreey/sfxmint-cc0-sound-effects/resolve/main/sample"
+          for file in cartoon-boing-01.mp3 cartoon-bonk-01.mp3 body-fall-01.mp3 casino-jackpot-chime-01.mp3 angelic-choir-01.mp3; do
+            curl --fail --location --retry 3 --silent --show-error "$BASE/$file" -o "audio/$file"
+            test -s "audio/$file"
+            file "audio/$file" | grep -qi 'MPEG'
+          done
+
       - name: Package current game
         run: |
           mkdir -p android-wrapper/app/src/main/assets/characters
           cp holmogon.html android-wrapper/app/src/main/assets/holmogon.html
           cp -R characters android-wrapper/app/src/main/assets/
+          mkdir -p android-wrapper/app/src/main/assets/audio
+          cp -R audio/. android-wrapper/app/src/main/assets/audio/
 
       - name: Validate game JavaScript
         run: |
