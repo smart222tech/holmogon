@@ -166,25 +166,27 @@ const ground=px=>{
 };
 const LEN=()=>800+save.map*200,PRICE=i=>i?200+i*100:0,MPRICE=[0,800,1500,2500,3500,4500,6000];
 const puddle=px=>C.kind!='boat'&&px>900&&Math.floor(px/1300)%3==1&&px%1300>570&&px%1300<660;
+const SFX_FILES={jump:'cartoon-boing-01.mp3',bonk:'cartoon-bonk-01.mp3',fall:'body-fall-01.mp3',coin:'casino-jackpot-chime-01.mp3',power:'angelic-choir-01.mp3'};
+const sfxPlayers=Object.create(null);
+function assetSfx(kind){
+ if(save.mute)return false;
+ const file=SFX_FILES[kind];if(!file)return false;
+ try{
+  let player=sfxPlayers[kind];
+  if(!player){player=new Audio('audio/'+file);player.preload='auto';player.volume=.58;sfxPlayers[kind]=player}
+  player.pause();
+  try{player.currentTime=0}catch(e){}
+  const pending=player.play();if(pending&&pending.catch)pending.catch(()=>{});
+  return true;
+ }catch(e){return false}
+}
+
 let hay=[],debris=[],slipT=0;
 function hazards(){
  const {a,b,c}=car;
  if(puddle(a.x)&&ground(a.x)-a.y<R+4){
   if(time>slipT){slipT=time+1;say('Скользко!');beep(180,.3,'sine',.2)}
   const k=(Math.random()-.5)*.5;a.y+=k;b.y-=k;for(const p of [a,b,c])p.px+=(p.x-p.px)*.012;
- }
- const SFX_FILES={jump:'cartoon-boing-01.mp3',bonk:'cartoon-bonk-01.mp3',fall:'body-fall-01.mp3',coin:'casino-jackpot-chime-01.mp3',power:'angelic-choir-01.mp3'};
- const sfxPlayers={};
- function assetSfx(kind){
-  if(save.mute)return false;
-  const file=SFX_FILES[kind];if(!file)return false;
-  try{
-   let player=sfxPlayers[kind];
-   if(!player){player=new Audio('audio/'+file);player.preload='auto';player.volume=.58;sfxPlayers[kind]=player}
-   player.pause();player.currentTime=0;
-   const pending=player.play();if(pending&&pending.catch)pending.catch(()=>{});
-   return true;
-  }catch(e){return false}
  }
  const n=Math.floor(a.x/1300),h=n*1300+700;
  if(n>0&&n%3==0&&!hay[n]&&C.kind!='boat'&&Math.abs(b.x-h)<22&&ground(h)-b.y<R+28){
