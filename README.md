@@ -56,3 +56,9 @@ Created and maintained under the **PVUL** developer / publisher identity.
 - A debug APK and an **unsigned validation AAB** are published as [webview-46 release assets](https://github.com/smart222tech/holmogon/releases/tag/webview-46). The AAB is not uploadable to Google Play until the four Android upload-signing GitHub Secrets are configured.
 
 See [AUDIO_CREDITS.md](AUDIO_CREDITS.md) and [character atlas map](characters/32-pixel-human-sprites/ATLAS_MAP.md).
+
+
+## Build 008 — Critical gameplay freeze fix
+- Fixed a runtime scope error: the offline SFX playback helper was declared inside `hazards()` but called by gameplay collection and crash handlers outside that function.
+- Moved the SFX file map, player cache, and `assetSfx()` helper to global game scope so pickups and crash events no longer throw `ReferenceError` and terminate the animation loop.
+- Android version: 1.0.8 / versionCode 9. CI verification and Android device runtime testing are pending.
