@@ -305,7 +305,7 @@
 - Atlas validation: PASS.
 - CC0 audio download/package: PASS.
 - Android debug APK: PASS.
-- Release AAB: PASS; configured upload signing detected.
+- Release AAB export: PASS, but unsigned because upload-signing GitHub Secrets are not configured. This AAB is not uploadable to Google Play.
 - CI: [run #52562582655](https://github.com/smart222tech/holmogon/actions/runs/52562582655).
 - Release assets: [webview-46](https://github.com/smart222tech/holmogon/releases/tag/webview-46).
 - Physical device test: NOT RUN.
