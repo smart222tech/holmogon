@@ -92,3 +92,25 @@ All notable project changes are documented here.
 - Initial Android WebView wrapper for the Holmogon HTML game.
 - Language onboarding, persistent score wallet, menu tabs, vehicle/map selection, and start action.
 - GitHub Actions APK publication through GitHub Releases.
+
+
+## [1.0.7] - Build 007 - 2026-12-29
+
+### Added
+- Five offline SFXMint CC0-1.0 samples for jump/stunt, collision, crash, coin/reward and fuel/power-up.
+- CI download and MP3 validation; local Android WebView asset packaging.
+- Audio source and usage documentation in `AUDIO_CREDITS.md`.
+
+### Fixed
+- Corrected the body atlas geometry to 360×234 with an 18×9 grid.
+- Corrected the hair atlas geometry to 244×234 with a 12×9 grid and 4 px right-edge padding.
+- Extended the PNG validator to account for explicit edge padding.
+
+### Preserved
+- Existing procedural engine sound, ten selectable music patterns, gameplay, controls, character save data and local/offline behavior.
+
+### Android
+- versionName: 1.0.7
+- versionCode: 8
+- CI: [run #52562582655](https://github.com/smart222tech/holmogon/actions/runs/52562582655)
+- Release assets: [webview-46](https://github.com/smart222tech/holmogon/releases/tag/webview-46)
