@@ -10,12 +10,17 @@ android {
     namespace 'com.pvul.holmogon.webview'
     compileSdk 36
 
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
     defaultConfig {
         applicationId 'com.pvul.holmogon.webview'
         minSdk 23
         targetSdk 36
-        versionCode 9
-        versionName '1.0.8'
+        versionCode 10
+        versionName '1.0.9'
     }
 
     signingConfigs {

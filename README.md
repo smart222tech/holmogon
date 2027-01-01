@@ -2,8 +2,8 @@
 
 **Developer / Publisher:** PVUL  
 **Android application:** Holmogon  
-**Current version:** 1.0.7  
-**Development build:** Build 007
+**Current version:** 1.0.9  
+**Development build:** Build 009
 
 ## Overview
 
@@ -33,6 +33,7 @@ Latest release: [Holmogon WebView Releases](https://github.com/smart222tech/holm
 ## Development
 
 - Game source: `holmogon.html`
+- Sound effects: `audio/` (see `AUDIO_CREDITS.md`)
 - Character assets: `characters/32-pixel-human-sprites/` (atlas geometry: `ATLAS_MAP.md`)
 - Atlas validation: `scripts/validate-character-atlases.js`
 - Android wrapper: `android-wrapper/`
