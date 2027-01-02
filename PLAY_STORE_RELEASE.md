@@ -49,3 +49,7 @@ Do not share passwords or keystore contents in chat, issues, commits, or logs. I
 ## Important
 
 Building a valid AAB does not by itself mean the app is ready for public release. The Play Console declarations, store assets, privacy disclosures, signing setup, and real-device QA must also be completed. The current CI workflow does not automatically publish to Play Console.
+
+## Stable key for test APKs
+
+Debug APKs are signed with the keystore in the GitHub secret `ANDROID_TEST_KEYSTORE_BASE64` (PKCS12, alias `androiddebugkey`, password `android`), so new test builds install over old ones and keep progress. If the secret is missing, every CI build gets a random key. This key is for testing only and is separate from the Google Play upload key. Never commit it; keep a backup.
