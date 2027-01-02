@@ -2,6 +2,19 @@
 
 All notable project changes are documented here.
 
+## [1.0.11] - Build 011 - 2027-01-02
+
+### Added
+- Result screen after every run; previously the reason, distance and earnings were never shown.
+- Three stars per map (finish, coins, time), 100 points for each new star, and nine lifetime achievements.
+- Day turns into night along the track, with moon, stars, lit windows and headlights.
+- Map-specific skylines: houses, pines, pyramids, craters, domes, castles, smoking volcanoes.
+- Slow motion on flips and crashes, floating pickup numbers, body suspension.
+- Tap the scene to skip the crash animation.
+
+### Changed
+- Android `versionCode` 12, `versionName` 1.0.11.
+
 ## [1.0.10] - Build 010 - 2027-01-01
 
 ### Added
