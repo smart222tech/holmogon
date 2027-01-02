@@ -8,6 +8,7 @@
 <style>
 :root{--ink:#24163a;--sun:#ffd23f;--red:#e8486b;--teal:#1f9e89;color-scheme:light dark}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--ink);font-family:system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+#safe{position:fixed;top:0;width:1px;height:env(safe-area-inset-top,0px);visibility:hidden}
 canvas{display:block;width:100%;height:100%}
 button{font:700 18px system-ui,sans-serif;border:0;border-radius:14px;padding:12px 18px;background:var(--sun);color:var(--ink);touch-action:none}
 .ped{position:fixed;bottom:0;margin:14px;margin-bottom:calc(14px + env(safe-area-inset-bottom,0px));width:38vw;max-width:170px;height:90px}
@@ -87,6 +88,7 @@ button{font:700 18px system-ui,sans-serif;border:0;border-radius:14px;padding:12
 </head>
 <body>
 <canvas id="c"></canvas>
+<div id="safe"></div>
 <button class="ped" id="brake">◀ Назад</button>
 <button class="ped" id="gas">Вперёд ▶</button>
 <div id="top"><button id="pz" aria-label="Пауза"></button><button id="rs" aria-label="Заново"></button><button id="hm" aria-label="Меню"></button></div>
@@ -99,7 +101,8 @@ let save={coins:0,best:0,engine:0,tank:0,speed:0,map:0,car:0,own:[0],col:0,rim:0
 try{Object.assign(save,JSON.parse(localStorage.getItem('holmogon')))}catch(e){}
 const store=()=>{try{localStorage.setItem('holmogon',JSON.stringify(save))}catch(e){}};
 let W,H,S;
-function size(){W=innerWidth;H=innerHeight;const d=devicePixelRatio||1;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);S=Math.min(W/520,H/480)}
+let safeTop=0;
+function size(){safeTop=$('safe').offsetHeight;W=innerWidth;H=innerHeight;const d=devicePixelRatio||1;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);S=Math.min(W/520,H/480)}
 addEventListener('resize',size);size();
 
 const MAPS=[
@@ -247,7 +250,7 @@ function hazards(){
 }
 function smash(){
  const {a,b}=car,vx=(a.x-a.px)/dt*.6,bit=(p,t,dx)=>({x:p.x+dx,y:p.y,vx:vx+(Math.random()-.5)*260,vy:-250-Math.random()*250,r:0,t});
- debris=[bit(a,'w',0),bit(b,'w',0)];for(let i=0;i<5;i++)debris.push(bit(a,'p',i*16));
+ debris=C.kind||C.d=='tank'?[]:[bit(a,'w',0),bit(b,'w',0)];for(let i=0;i<5;i++)debris.push(bit(a,'p',i*16));
  burst(car.c.x,car.c.y,35,'#cdefff');
 }
 function wreck(){
@@ -892,6 +895,7 @@ function icon(k,X,Y,z=1){
  x.restore();
 }
 function hud(){
+ x.save();x.translate(0,safeTop);// keep clear of the camera cutout
  const w=Math.min(W-16,340);
  x.fillStyle='#1a0f2ccc';x.beginPath();x.roundRect(8,10,w,50,12);x.fill();
  x.fillStyle='#fff';x.font='bold 18px system-ui';x.textAlign='left';
@@ -902,6 +906,7 @@ function hud(){
  icon('f',25,47,.5*pulse);bar(38,w*.45,fuel/100,low?'#e8486b':'#2fbf9f');bar(48+w*.45,w*.55-58,dist/LEN(),'#ffd23f');
  let X=28;for(const [k,left] of [['n',nitro/3],['m',magnet/8],['s',shield]])if(left>0){
   circle(X,82,17,'#1a0f2ccc');icon(k,X,82,.72);x.strokeStyle='#ffd23f';x.lineWidth=3;x.lineCap='round';x.beginPath();x.arc(X,82,17,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.min(1,left));x.stroke();X+=42}
+ x.restore();
 }
 // ---------- underground
 const BURIED=[['stone','bone','stone','fossil','root'],['stone','ice','ice','bone'],['bone','fossil','stone','bone'],['stone','crystal','stone'],['stone','crystal','fossil'],['candy','candy','lolly'],['lava','stone','lava']];

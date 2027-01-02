@@ -14,6 +14,10 @@ All notable project changes are documented here.
 
 ### Changed
 - Easier start: hills are 30% lower for the first 250 m and reach full height at about 550 m; an extra fuel can at 150 m.
+- New launcher icon matching the game, with a themed monochrome version (`scripts/make-icons.py`).
+- The HUD keeps clear of the camera cutout; animals and boats no longer lose wheels in a crash.
+- WebView statistics and URL checks are switched off.
+- Store listing, screenshots and privacy policy added.
 - Android `versionCode` 12, `versionName` 1.0.11.
 
 ## [1.0.10] - Build 010 - 2027-01-01

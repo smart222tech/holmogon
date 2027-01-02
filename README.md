@@ -38,6 +38,7 @@ Latest release: [Holmogon WebView Releases](https://github.com/smart222tech/holm
 - Atlas validation: `scripts/validate-character-atlases.js`
 - Android wrapper: `android-wrapper/`
 - Launcher icon resources: `android-wrapper/app/src/main/res/`
+- Store listing: `fastlane/metadata/android/`, `store/PLAY_CONSOLE.md`; images: `node scripts/make-store-images.js`; icon: `python3 scripts/make-icons.py`
 - Build workflow: `.github/workflows/main.yml`
 
 See [CHANGELOG.md](CHANGELOG.md), [ROADMAP.md](ROADMAP.md), [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md), [BUILD_REPORT.md](BUILD_REPORT.md), and [PLAY_STORE_RELEASE.md](PLAY_STORE_RELEASE.md).

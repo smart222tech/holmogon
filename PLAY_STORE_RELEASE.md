@@ -1,11 +1,13 @@
 # Google Play Release Preparation
 
+Console answers and listing files: [store/PLAY_CONSOLE.md](store/PLAY_CONSOLE.md), `fastlane/metadata/android/`. Privacy policy: [PRIVACY.md](PRIVACY.md).
+
 ## Android application identity
 
 - App name: Holmogon
 - Application ID (package name): `com.pvul.holmogon.webview`
-- Current version: 1.0.5
-- Current versionCode: 6
+- Current version: 1.0.11
+- Current versionCode: 12
 - Minimum Android version: Android 6.0 (API 23)
 - Target / compile SDK: Android 16 (API 36)
 - Play upload format: Android App Bundle (`.aab`)
