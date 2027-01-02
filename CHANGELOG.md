@@ -2,6 +2,28 @@
 
 All notable project changes are documented here.
 
+## [1.0.9] - Build 009 - 2027-01-01
+
+### Fixed
+- Android: bundled `audio/` and `characters/` files are now served to the WebView; previously their URLs pointed at a non-existent host, so samples and the Pixel hero could not load.
+- The synthesizer is used again whenever a sample is unavailable, instead of silence. Animal cries on crash work again.
+- Pixel hero: the strip is read as 8 frames of 20x32 (not 5 of 32x32), drawn in the seat instead of under the wheel, and coloured with the chosen hair, shirt, trousers and shoes.
+- Restart (↻) keeps the coins earned in the run; leaving via menu or restart also updates records and daily tasks.
+- Android Back: run -> pause -> menu -> exit. The game pauses when the app goes to the background.
+- Particles, camera and crash animation run at the same speed on 60 Hz and 120 Hz screens.
+- A restart right after a crash could end the next run early.
+- Missing German and English translations.
+- Added the VIBRATE permission required by the vibration setting.
+
+### Added
+- Recorded engine loop whose pitch follows speed and throttle (wheeled motor vehicles), crate and finish sounds, short coin sound that rises in a streak.
+- Best-run ghost, with a switch in Settings.
+
+### Changed
+- Sounds are stored in the repository; CI no longer downloads them.
+- CI publishes GitHub Releases only from `main`; other builds are workflow artifacts.
+- Android `versionCode` 10, `versionName` 1.0.9.
+
 ## [1.0.6] - Build 006 - 2026-12-28
 
 ### Added

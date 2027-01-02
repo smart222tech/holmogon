@@ -6,9 +6,9 @@
       "file": "Human_Sprites_Smooth_SideWalking_strip8_0.png",
       "width": 160,
       "height": 32,
-      "columns": 5,
+      "columns": 8,
       "rows": 1,
-      "frameWidth": 32,
+      "frameWidth": 20,
       "frameHeight": 32,
       "runtime": true
     },
@@ -35,8 +35,8 @@
     }
   },
   "integrationNotes": [
-    "The 5-frame walking strip is the only character atlas currently used by the game renderer.",
-    "Body and hair atlases use a 20x26 source-cell grid and are reference sheets, not drop-in overlays for the 32x32 walking strip.",
+    "The 8-frame walking strip is the only character atlas currently used by the game renderer.",
+    "Body and hair atlases use a 20x26 source-cell grid and are reference sheets, not drop-in overlays for the 20x32 walking strip.",
     "Per-cell semantic coordinates and animation-pose correspondence must be verified before enabling runtime outfit or hair compositing."
   ]
 }

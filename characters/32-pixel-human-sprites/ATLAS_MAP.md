@@ -8,7 +8,7 @@
 
 | Asset | Image size | Grid | Cell size | Current runtime use |
 |---|---:|---:|---:|---|
-| `Human_Sprites_Smooth_SideWalking_strip8_0.png` | 160 × 32 | 5 × 1 | 32 × 32 | Yes — Pixel walking animation |
+| `Human_Sprites_Smooth_SideWalking_strip8_0.png` | 160 × 32 | 8 × 1 | 20 × 32 | Yes — Pixel walking animation |
 | `human_sprites_0.png` | 360 × 234 | 18 × 9 | 20 × 26 | No — reference atlas |
 | `human_sprites_hair.png` | 244 × 234 | 12 × 9 + 4 px right padding | 20 × 26 | No — reference atlas |
 
@@ -16,8 +16,8 @@ The body atlas is 360 × 234 and divides into eighteen 20-pixel columns and nine
 
 ## Integration constraints
 
-- The live Pixel renderer currently samples five 32 × 32 frames from the walking strip.
-- The body and hair sheets use a different cell geometry and must not be drawn as 32 × 32 animation overlays without a verified pose mapping.
+- The live Pixel renderer currently samples eight 20 × 32 frames from the walking strip.
+- The body and hair sheets use a different cell geometry and must not be drawn as 20 × 32 animation overlays without a verified pose mapping.
 - Hair/outfit compositing remains disabled until each selected source cell, facing direction, anchor point, and animation correspondence has been visually verified.
 - Keep the existing Pixel palette/accessory save fields and all legacy hero renderers intact.
 
@@ -27,4 +27,4 @@ GitHub Actions runs `node scripts/validate-character-atlases.js`. The validator 
 
 ## Next mapping task
 
-Create a per-cell visual index with confirmed semantic labels (hair style, clothing piece, facing direction, pose). Only then implement layered runtime rendering and test all five animation frames.
+Create a per-cell visual index with confirmed semantic labels (hair style, clothing piece, facing direction, pose). Only then implement layered runtime rendering and test all eight animation frames.
