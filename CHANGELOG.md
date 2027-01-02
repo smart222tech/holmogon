@@ -13,6 +13,7 @@ All notable project changes are documented here.
 - Tap the scene to skip the crash animation.
 
 ### Changed
+- Easier start: hills are 30% lower for the first 250 m and reach full height at about 550 m; an extra fuel can at 150 m.
 - Android `versionCode` 12, `versionName` 1.0.11.
 
 ## [1.0.10] - Build 010 - 2027-01-01
