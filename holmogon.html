@@ -60,7 +60,9 @@ button{font:700 18px system-ui,sans-serif;border:0;border-radius:14px;padding:12
 #wallet .coin{width:22px;height:22px;vertical-align:-4px}
 #menu.result{width:min(340px,90vw);padding:18px 16px;gap:6px}
 #menu.result h1{font-size:28px}
+#menu.result h1.small{font-size:22px}
 #menu.result p{font-size:15px}
+#menu.result p.legal{text-align:left;margin:3px 0}
 #menu.result p.ok::before{content:'✓ ';color:#1f9e89;font-weight:900}
 #menu.result p.no{opacity:.6}
 #menu.result .news{background:#fff0c4;border-radius:10px;padding:7px;font-weight:700}
@@ -310,7 +312,8 @@ let nitro=0,magnet=0,shield=0,flipsRun=0,rec=[],ghost=[],time=0,nt=0;
 function buzz(){try{save.vib&&navigator.vibrate&&navigator.vibrate(200)}catch(e){}}
 setInterval(()=>{if(state=='run'&&save.music&&!document.hidden){const i=save.song,m=nt++;beep(262*2**(SEMI[i][(m+(m>>3&1)*2)%8]/12),.2+i%3*.05,i%2?'triangle':'sine',.09);if(m%4==0)beep(131*2**(SEMI[i][(m>>2)%8]/12),.5,'sine',.08)}},240);
 
-const DICT=`Сделать 10 сальто|10 Saltos schaffen|Do 10 flips
+const DICT=`Политика конфиденциальности|Datenschutzerklärung|Privacy policy
+Сделать 10 сальто|10 Saltos schaffen|Do 10 flips
 Сделать 50 сальто|50 Saltos schaffen|Do 50 flips
 Проехать 5000 метров|5000 Meter fahren|Drive 5000 metres
 Проехать 30000 метров|30000 Meter fahren|Drive 30000 metres
@@ -773,6 +776,15 @@ function end(why,goals){
 }
 function localize(){const w=document.createTreeWalker($('menu'),4);let n;while(n=w.nextNode())n.nodeValue=tr(n.nodeValue)}
 let showingResult=false;
+// Keep in step with PRIVACY.md. Shown in the app because the game has no internet access.
+const PRIVACY=[['Игра не собирает, не передаёт и не продаёт персональные данные.','Доступа в интернет, рекламы, аналитики, учётных записей и покупок нет.','Прогресс и настройки хранятся только на этом устройстве.','Единственное разрешение — вибрация. Её можно отключить в настройках.','Чтобы удалить все данные, очистите хранилище приложения или удалите игру.'],
+['Das Spiel erhebt, überträgt und verkauft keine personenbezogenen Daten.','Es gibt keinen Internetzugriff, keine Werbung, keine Analyse, keine Konten und keine Käufe.','Fortschritt und Einstellungen werden nur auf diesem Gerät gespeichert.','Die einzige Berechtigung ist Vibration. Sie lässt sich in den Optionen ausschalten.','Um alle Daten zu löschen, leere den App-Speicher oder deinstalliere das Spiel.'],
+['The game does not collect, transmit or sell personal data.','It has no internet access, ads, analytics, accounts or purchases.','Progress and settings are stored only on this device.','The only permission is vibration. It can be turned off in Settings.','To delete all data, clear the app storage or uninstall the game.']];
+function privacyScreen(){
+ const m=$('menu');showingResult=true;m.className='result';m.scrollTop=0;
+ m.innerHTML='<h1 class="small">Политика конфиденциальности</h1>'+PRIVACY[save.lang].map(t=>`<p class="legal">${t}</p>`).join('')+'<p class="legal"><b>PVUL</b><br>github.com/smart222tech/<wbr>holmogon/issues</p>';
+ const b=document.createElement('button');b.textContent='Назад';b.className='go';b.onclick=()=>$('hm').onclick();m.append(b);localize();
+}
 function result(title,goals,stats,news){
  const m=$('menu');showingResult=true;m.hidden=false;m.className='result';m.scrollTop=0;
  m.innerHTML=`<h1>${title}</h1>`+(goals?`<div class="stars">${goals.map(g=>`<i class="${g[1]?'on':''}">★</i>`).join('')}</div>${goals.map(g=>`<p class="${g[1]?'ok':'no'}">${g[0]}</p>`).join('')}`:'')
@@ -827,6 +839,7 @@ function menu(title,sub){
  cyc(`Аксессуар: ${ACC[save.acc]}`,()=>save.acc=(save.acc+1)%ACC.length);
  cyc(`Тюнинг: ${EXTRA[save.extra]}`,()=>save.extra=(save.extra+1)%3);
  btn(save.mute?'Звук: выкл':'Звук: вкл',()=>{save.mute^=1;store();menu(title,sub)},'up');
+ btn('Политика конфиденциальности',privacyScreen,'up');
  for(const [k,n] of [['engine','Мотор'],['speed','Скорость'],['tank','Бак']]){
   const l=save[k],cost=50*(l+1);
   btn(l>=5?`${n}: максимум`:`${n} ${l}/5 — ${cost} монет`,()=>{if(l<5&&save.coins>=cost){save.coins-=cost;save[k]++;store();menu(title,sub)}},'up');
@@ -842,7 +855,7 @@ function layout(a,b){
   else if(/^(Герой|Персонаж|Одежда|Аксессуар|Кепка|Рисунок|Штаны|Обувь|Pixel палитра|Pixel аксессуар)/.test(t)&&e.tagName=='BUTTON')pages[1].push(e);
   else if(/^(Мотор|Скорость|Бак|Цвет|Диски|Тюнинг|Неон|След|Фары|Наклейка|Мигалка|Труба|Шины)/.test(t)&&e.tagName=='BUTTON')pages[2].push(e);
   else if(/^(Задания|Достижения)/.test(t))pages[3].push(e);
-  else if(/^(Музыка|Звук|Мелодия|Вибрация|Призрак|Погода)/.test(t))pages[4].push(e);
+  else if(/^(Музыка|Звук|Мелодия|Вибрация|Призрак|Погода|Политика)/.test(t))pages[4].push(e);
   else if(/^(Поехали|Купить)/.test(t)){e.className='start';startButtons.push(e);}
  }
  const bar=document.createElement('div');bar.className='row tabs';

@@ -2,7 +2,7 @@
 
 **Developer / Publisher:** PVUL  
 **Android application:** Holmogon  
-**Current version:** 1.0.12  
+**Current version:** 1.0.13  
 **Development build:** Build 011
 
 ## Overview
