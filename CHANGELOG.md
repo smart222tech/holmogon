@@ -2,6 +2,19 @@
 
 All notable project changes are documented here.
 
+## [1.0.10] - Build 010 - 2027-01-01
+
+### Added
+- Layered underground with map-specific finds (stones, bones, fossils, ice, crystals, sweets, lava); fish and bubbles under the boat.
+- Weather per map: leaves, snow, sandstorm, shooting stars, sprinkles, ash and embers. Can be switched off in Settings.
+- Wheel dust, clods, mud and water splashes, landing puffs and exhaust smoke.
+- Vector icons for fuel, nitro, magnet, shield, coins, crates, menu tabs and top buttons; pictures of all vehicles in the garage.
+- HUD with fuel and track progress bars and timers for active power-ups.
+
+### Changed
+- The camera shows less empty ground in portrait; the garage preview uses the selected map's scenery.
+- Android `versionCode` 11, `versionName` 1.0.10.
+
 ## [1.0.9] - Build 009 - 2027-01-01
 
 ### Fixed

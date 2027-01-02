@@ -2,9 +2,9 @@
 
 **Project:** Holmogon WebView  
 **Publisher:** PVUL  
-**Current version:** 1.0.9  
-**Current development build:** Build 009  
-**Status:** Build 009 makes bundled sounds and sprites load in the APK (see CHANGELOG); physical-device verification is pending. Build 008 contained a critical runtime fix for a gameplay freeze triggered when SFX playback was called from outside its original function scope. CI and physical-device verification are pending.
+**Current version:** 1.0.10  
+**Current development build:** Build 010  
+**Status:** Build 010 upgrades the visuals (see CHANGELOG). Build 009 makes bundled sounds and sprites load in the APK (see CHANGELOG); physical-device verification is pending. Build 008 contained a critical runtime fix for a gameplay freeze triggered when SFX playback was called from outside its original function scope. CI and physical-device verification are pending.
 
 ## Architecture
 
