@@ -160,4 +160,4 @@ jobs:
             android-wrapper/app/build/outputs/apk/debug/app-debug.apk \
             android-wrapper/app/build/outputs/bundle/release/app-release.aab \
             --title "Holmogon Android Build ${GITHUB_RUN_NUMBER}" \
-            --notes "Version 1.0.12 (versionCode 13), target Android API 36. $signing_note Source commit: ${GITHUB_SHA}."
+            --notes "Version 1.0.13 (versionCode 14), target Android API 36. $signing_note Source commit: ${GITHUB_SHA}."

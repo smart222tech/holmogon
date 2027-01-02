@@ -2,6 +2,14 @@
 
 All notable project changes are documented here.
 
+## [1.0.13] - 2027-01-02
+
+### Added
+- Privacy policy inside the game (Settings), as Google Play requires.
+
+### Changed
+- Android `versionCode` 14, `versionName` 1.0.13.
+
 ## [1.0.12] - 2027-01-02
 
 ### Changed
