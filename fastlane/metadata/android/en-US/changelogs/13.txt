@@ -1,0 +1,5 @@
+First test version.
+• 30 vehicles and 7 worlds
+• Stars, achievements and daily tasks
+• Weather, day and night, new sounds
+Tell us whether it runs smoothly and whether it is too hard.

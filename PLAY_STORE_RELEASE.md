@@ -1,12 +1,14 @@
 # Google Play Release Preparation
 
+Console answers and listing files: [store/PLAY_CONSOLE.md](store/PLAY_CONSOLE.md), `fastlane/metadata/android/`. Privacy policy: [PRIVACY.md](PRIVACY.md).
+
 ## Android application identity
 
 - App name: Holmogon
 - Application ID (package name): `com.pvul.holmogon.webview`
-- Current version: 1.0.5
-- Current versionCode: 6
-- Minimum Android version: Android 6.0 (API 23)
+- Current version: 1.0.12
+- Current versionCode: 13
+- Minimum Android version: Android 7.0 (API 24)
 - Target / compile SDK: Android 16 (API 36)
 - Play upload format: Android App Bundle (`.aab`)
 - Publisher branding: PVUL
@@ -33,6 +35,7 @@ The AAB is only accepted by Google Play when it is signed with the app's upload 
    - `ANDROID_UPLOAD_KEYSTORE_PASSWORD`: keystore password.
    - `ANDROID_UPLOAD_KEY_ALIAS`: `holmogon-upload` (or the alias chosen during key generation).
    - `ANDROID_UPLOAD_KEY_PASSWORD`: key password.
+   Alternatively, paste the whole `upload-secrets.txt` (each name on its own line, followed by its value) into `ANDROID_UPLOAD_KEYSTORE_BASE64` alone.
 4. Rerun the GitHub Actions workflow. The release AAB will then be signed using this upload key.
 
 Do not share passwords or keystore contents in chat, issues, commits, or logs. If Play App Signing is enabled in Play Console, Google manages the app-signing key and this private key remains the upload key.
@@ -49,3 +52,7 @@ Do not share passwords or keystore contents in chat, issues, commits, or logs. I
 ## Important
 
 Building a valid AAB does not by itself mean the app is ready for public release. The Play Console declarations, store assets, privacy disclosures, signing setup, and real-device QA must also be completed. The current CI workflow does not automatically publish to Play Console.
+
+## Stable key for test APKs
+
+Debug APKs are signed with the keystore in the GitHub secret `ANDROID_TEST_KEYSTORE_BASE64` (PKCS12, alias `androiddebugkey`, password `android`), so new test builds install over old ones and keep progress. If the secret is missing, every CI build gets a random key. This key is for testing only and is separate from the Google Play upload key. Never commit it; keep a backup.

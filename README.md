@@ -2,8 +2,8 @@
 
 **Developer / Publisher:** PVUL  
 **Android application:** Holmogon  
-**Current version:** 1.0.10  
-**Development build:** Build 010
+**Current version:** 1.0.12  
+**Development build:** Build 011
 
 ## Overview
 
@@ -22,7 +22,7 @@ Holmogon is a 2D hill-driving game packaged as an Android WebView application. T
 
 ## Android build
 
-GitHub Actions builds a debug APK for device testing and a Release Android App Bundle (AAB) for Google Play. The app targets Android 16 (API 36), with Android 6.0 (API 23) as the minimum supported version.
+GitHub Actions builds a debug APK for device testing and a Release Android App Bundle (AAB) for Google Play. The app targets Android 16 (API 36), with Android 7.0 (API 24) as the minimum supported version.
 
 A Google Play upload requires the AAB to be signed with the configured upload key. See [PLAY_STORE_RELEASE.md](PLAY_STORE_RELEASE.md) for keystore setup, GitHub Actions secrets, and Play Console release steps. Never commit keystore files or passwords.
 
@@ -38,6 +38,7 @@ Latest release: [Holmogon WebView Releases](https://github.com/smart222tech/holm
 - Atlas validation: `scripts/validate-character-atlases.js`
 - Android wrapper: `android-wrapper/`
 - Launcher icon resources: `android-wrapper/app/src/main/res/`
+- Store listing: `fastlane/metadata/android/`, `store/PLAY_CONSOLE.md`; images: `node scripts/make-store-images.js`; icon: `python3 scripts/make-icons.py`
 - Build workflow: `.github/workflows/main.yml`
 
 See [CHANGELOG.md](CHANGELOG.md), [ROADMAP.md](ROADMAP.md), [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md), [BUILD_REPORT.md](BUILD_REPORT.md), and [PLAY_STORE_RELEASE.md](PLAY_STORE_RELEASE.md).

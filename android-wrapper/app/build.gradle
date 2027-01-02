@@ -6,6 +6,10 @@ def hasUploadSigning = uploadKeystorePath &&
         System.getenv('ANDROID_UPLOAD_KEY_ALIAS') &&
         System.getenv('ANDROID_UPLOAD_KEY_PASSWORD')
 
+// Stable key for test APKs, so a new build installs over the old one and keeps progress.
+// Not the Google Play key. Without it Gradle uses its own per-machine debug key.
+def debugKeystorePath = System.getenv('ANDROID_TEST_KEYSTORE')
+
 android {
     namespace 'com.pvul.holmogon.webview'
     compileSdk 36
@@ -17,13 +21,21 @@ android {
 
     defaultConfig {
         applicationId 'com.pvul.holmogon.webview'
-        minSdk 23
+        minSdk 24
         targetSdk 36
-        versionCode 11
-        versionName '1.0.10'
+        versionCode 13
+        versionName '1.0.12'
     }
 
     signingConfigs {
+        if (debugKeystorePath) {
+            debug {
+                storeFile file(debugKeystorePath)
+                storePassword 'android'
+                keyAlias 'androiddebugkey'
+                keyPassword 'android'
+            }
+        }
         release {
             if (hasUploadSigning) {
                 storeFile file(uploadKeystorePath)

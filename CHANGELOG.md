@@ -2,6 +2,30 @@
 
 All notable project changes are documented here.
 
+## [1.0.12] - 2027-01-02
+
+### Changed
+- Minimum Android version is now 7.0 (API 24), required by Google Play automatic protection.
+- Android `versionCode` 13, `versionName` 1.0.12.
+
+## [1.0.11] - Build 011 - 2027-01-02
+
+### Added
+- Result screen after every run; previously the reason, distance and earnings were never shown.
+- Three stars per map (finish, coins, time), 100 points for each new star, and nine lifetime achievements.
+- Day turns into night along the track, with moon, stars, lit windows and headlights.
+- Map-specific skylines: houses, pines, pyramids, craters, domes, castles, smoking volcanoes.
+- Slow motion on flips and crashes, floating pickup numbers, body suspension.
+- Tap the scene to skip the crash animation.
+
+### Changed
+- Easier start: hills are 30% lower for the first 250 m and reach full height at about 550 m; an extra fuel can at 150 m.
+- New launcher icon matching the game, with a themed monochrome version (`scripts/make-icons.py`).
+- The HUD keeps clear of the camera cutout; animals and boats no longer lose wheels in a crash.
+- WebView statistics and URL checks are switched off.
+- Store listing, screenshots and privacy policy added.
+- Android `versionCode` 12, `versionName` 1.0.11.
+
 ## [1.0.10] - Build 010 - 2027-01-01
 
 ### Added
