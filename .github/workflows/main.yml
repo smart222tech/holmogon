@@ -67,6 +67,19 @@ jobs:
           UPLOAD_KEY_ALIAS: ${{ secrets.ANDROID_UPLOAD_KEY_ALIAS }}
           UPLOAD_KEY_PASSWORD: ${{ secrets.ANDROID_UPLOAD_KEY_PASSWORD }}
         run: |
+          # The whole upload-secrets.txt (name line, then value line) may be stored in the one BASE64 secret.
+          if printf '%s\n' "$UPLOAD_KEYSTORE_BASE64" | tr -d '\r' | grep -qx 'ANDROID_UPLOAD_KEY_ALIAS *'; then
+            bundle=$(printf '%s\n' "$UPLOAD_KEYSTORE_BASE64" | tr -d '\r ')
+            field() { printf '%s\n' "$bundle" | grep -v '^$' | grep -x -A1 "$1" | sed -n 2p; }
+            UPLOAD_KEYSTORE_PASSWORD=$(field ANDROID_UPLOAD_KEYSTORE_PASSWORD)
+            UPLOAD_KEY_ALIAS=$(field ANDROID_UPLOAD_KEY_ALIAS)
+            UPLOAD_KEY_PASSWORD=$(field ANDROID_UPLOAD_KEY_PASSWORD)
+            UPLOAD_KEYSTORE_BASE64=$(field ANDROID_UPLOAD_KEYSTORE_BASE64)
+            for value in "$UPLOAD_KEYSTORE_PASSWORD" "$UPLOAD_KEY_PASSWORD"; do
+              if [ -n "$value" ]; then echo "::add-mask::$value"; fi
+            done
+          fi
+
           provided=0
           for value in "$UPLOAD_KEYSTORE_BASE64" "$UPLOAD_KEYSTORE_PASSWORD" "$UPLOAD_KEY_ALIAS" "$UPLOAD_KEY_PASSWORD"; do
             if [ -n "$value" ]; then provided=$((provided + 1)); fi
@@ -74,6 +87,8 @@ jobs:
 
           if [ "$provided" -eq 4 ]; then
             echo "$UPLOAD_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/holmogon-upload.jks"
+            keytool -list -keystore "$RUNNER_TEMP/holmogon-upload.jks" -storepass "$UPLOAD_KEYSTORE_PASSWORD" -alias "$UPLOAD_KEY_ALIAS" > /dev/null \
+              || { echo "::error::The upload key does not open with this password and alias."; exit 1; }
             echo "ANDROID_UPLOAD_KEYSTORE=$RUNNER_TEMP/holmogon-upload.jks" >> "$GITHUB_ENV"
             echo "ANDROID_UPLOAD_KEYSTORE_PASSWORD=$UPLOAD_KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
             echo "ANDROID_UPLOAD_KEY_ALIAS=$UPLOAD_KEY_ALIAS" >> "$GITHUB_ENV"

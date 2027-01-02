@@ -35,6 +35,7 @@ The AAB is only accepted by Google Play when it is signed with the app's upload 
    - `ANDROID_UPLOAD_KEYSTORE_PASSWORD`: keystore password.
    - `ANDROID_UPLOAD_KEY_ALIAS`: `holmogon-upload` (or the alias chosen during key generation).
    - `ANDROID_UPLOAD_KEY_PASSWORD`: key password.
+   Alternatively, paste the whole `upload-secrets.txt` (each name on its own line, followed by its value) into `ANDROID_UPLOAD_KEYSTORE_BASE64` alone.
 4. Rerun the GitHub Actions workflow. The release AAB will then be signed using this upload key.
 
 Do not share passwords or keystore contents in chat, issues, commits, or logs. If Play App Signing is enabled in Play Console, Google manages the app-signing key and this private key remains the upload key.
