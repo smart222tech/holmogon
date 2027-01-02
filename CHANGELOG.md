@@ -2,6 +2,12 @@
 
 All notable project changes are documented here.
 
+## [1.0.12] - 2027-01-02
+
+### Changed
+- Minimum Android version is now 7.0 (API 24), required by Google Play automatic protection.
+- Android `versionCode` 13, `versionName` 1.0.12.
+
 ## [1.0.11] - Build 011 - 2027-01-02
 
 ### Added

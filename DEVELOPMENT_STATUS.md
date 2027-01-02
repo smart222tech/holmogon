@@ -2,7 +2,7 @@
 
 **Project:** Holmogon WebView  
 **Publisher:** PVUL  
-**Current version:** 1.0.11  
+**Current version:** 1.0.12  
 **Current development build:** Build 011  
 **Status:** Build 011 adds stars, achievements and a result screen (see CHANGELOG). Build 010 upgrades the visuals (see CHANGELOG). Build 009 makes bundled sounds and sprites load in the APK (see CHANGELOG); physical-device verification is pending. Build 008 contained a critical runtime fix for a gameplay freeze triggered when SFX playback was called from outside its original function scope. CI and physical-device verification are pending.
 
@@ -16,7 +16,7 @@
 ## Android configuration
 
 - Application ID: `com.pvul.holmogon.webview` (keep stable after Play Console creation).
-- minSdk: 23 (Android 6.0).
+- minSdk: 24 (Android 7.0).
 - compileSdk / targetSdk: 36 (Android 16).
 - versionCode: 7.
 - versionName: 1.0.6.

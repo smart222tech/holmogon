@@ -2,7 +2,7 @@
 
 **Developer / Publisher:** PVUL  
 **Android application:** Holmogon  
-**Current version:** 1.0.11  
+**Current version:** 1.0.12  
 **Development build:** Build 011
 
 ## Overview
@@ -22,7 +22,7 @@ Holmogon is a 2D hill-driving game packaged as an Android WebView application. T
 
 ## Android build
 
-GitHub Actions builds a debug APK for device testing and a Release Android App Bundle (AAB) for Google Play. The app targets Android 16 (API 36), with Android 6.0 (API 23) as the minimum supported version.
+GitHub Actions builds a debug APK for device testing and a Release Android App Bundle (AAB) for Google Play. The app targets Android 16 (API 36), with Android 7.0 (API 24) as the minimum supported version.
 
 A Google Play upload requires the AAB to be signed with the configured upload key. See [PLAY_STORE_RELEASE.md](PLAY_STORE_RELEASE.md) for keystore setup, GitHub Actions secrets, and Play Console release steps. Never commit keystore files or passwords.
 
